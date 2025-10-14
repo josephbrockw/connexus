@@ -1,0 +1,357 @@
+{
+  "speakers": [
+    {
+      "id": "speaker-1",
+      "name": "Dr. Sarah Chen",
+      "title": "Chief AI Researcher",
+      "company": "OpenMind AI",
+      "bio": "Pioneer in neural network architectures with over 15 years of experience in machine learning. Published 50+ papers on deep learning and computer vision.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=sarah"
+    },
+    {
+      "id": "speaker-2",
+      "name": "Marcus Rodriguez",
+      "title": "Senior Principal Engineer",
+      "company": "CloudScale",
+      "bio": "Expert in distributed systems and microservices architecture. Led infrastructure teams at Fortune 500 companies.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=marcus"
+    },
+    {
+      "id": "speaker-3",
+      "name": "Emily Thompson",
+      "title": "VP of Engineering",
+      "company": "DataFlow Inc",
+      "bio": "Specialized in real-time data processing and analytics platforms. Former lead at major tech companies.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=emily"
+    },
+    {
+      "id": "speaker-4",
+      "name": "James Park",
+      "title": "Security Architect",
+      "company": "CyberShield",
+      "bio": "Cybersecurity expert focusing on zero-trust architecture and cloud security. CISSP and CEH certified.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=james"
+    },
+    {
+      "id": "speaker-5",
+      "name": "Aisha Patel",
+      "title": "Director of Developer Relations",
+      "company": "DevTools Co",
+      "bio": "Passionate about developer experience and building thriving tech communities. Former Google Developer Advocate.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=aisha"
+    },
+    {
+      "id": "speaker-6",
+      "name": "Michael O'Brien",
+      "title": "CTO",
+      "company": "StartupHub",
+      "bio": "Serial entrepreneur and tech leader. Built and scaled engineering teams from 5 to 200+ engineers.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=michael"
+    },
+    {
+      "id": "speaker-7",
+      "name": "Yuki Tanaka",
+      "title": "Lead Frontend Architect",
+      "company": "WebInnovate",
+      "bio": "React core contributor and performance optimization specialist. Creator of popular open-source UI libraries.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=yuki"
+    },
+    {
+      "id": "speaker-8",
+      "name": "Dr. Robert Williams",
+      "title": "Research Scientist",
+      "company": "Quantum Labs",
+      "bio": "PhD in Computer Science specializing in quantum computing and cryptography. Published researcher with 30+ citations.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=robert"
+    },
+    {
+      "id": "speaker-9",
+      "name": "Sofia Martinez",
+      "title": "DevOps Lead",
+      "company": "CloudOps Pro",
+      "bio": "Kubernetes expert and CI/CD pipeline specialist. Helped companies reduce deployment time by 90%.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=sofia"
+    },
+    {
+      "id": "speaker-10",
+      "name": "David Kim",
+      "title": "Product Engineering Manager",
+      "company": "TechVentures",
+      "bio": "Focus on building user-centric products at scale. Experience leading cross-functional teams in agile environments.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=david"
+    },
+    {
+      "id": "speaker-11",
+      "name": "Lisa Anderson",
+      "title": "Data Science Director",
+      "company": "Analytics Pro",
+      "bio": "Expert in machine learning pipelines and predictive analytics. Transformed data strategies for enterprise clients.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=lisa"
+    },
+    {
+      "id": "speaker-12",
+      "name": "Ahmed Hassan",
+      "title": "Blockchain Engineer",
+      "company": "CryptoTech",
+      "bio": "Smart contract specialist and Web3 innovator. Built decentralized applications serving millions of users.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=ahmed"
+    }
+  ],
+  "conferences": [
+    {
+      "name": "TechMeet 2024",
+      "description": "The premier annual technology conference bringing together innovators, developers, and tech leaders from around the world. Featuring keynotes, workshops, and networking opportunities.",
+      "date": "2024-12-15T09:00:00.000Z",
+      "location": "San Francisco, CA",
+      "price": 299.99,
+      "category": "[\"Technology\",\"Innovation\",\"Networking\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 342,
+      "isFeatured": true,
+      "speakerIds": ["speaker-1", "speaker-2", "speaker-5"]
+    },
+    {
+      "name": "AI Summit 2025",
+      "description": "Explore the future of artificial intelligence with leading researchers and practitioners. Deep dives into LLMs, computer vision, and ethical AI.",
+      "date": "2025-02-20T09:00:00.000Z",
+      "location": "Boston, MA",
+      "price": 499.99,
+      "category": "[\"AI\",\"Machine Learning\",\"Research\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
+      "maxAttendees": 800,
+      "currentAttendees": 623,
+      "isFeatured": true,
+      "speakerIds": ["speaker-1", "speaker-11"]
+    },
+    {
+      "name": "Cloud Architecture Conference",
+      "description": "Master cloud-native architectures, microservices, and serverless computing. Hands-on workshops with AWS, Azure, and Google Cloud.",
+      "date": "2025-03-10T09:00:00.000Z",
+      "location": "Seattle, WA",
+      "price": 399.99,
+      "category": "[\"Cloud\",\"DevOps\",\"Architecture\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800",
+      "maxAttendees": 600,
+      "currentAttendees": 428,
+      "isFeatured": true,
+      "speakerIds": ["speaker-2", "speaker-9"]
+    },
+    {
+      "name": "Frontend Masters Workshop",
+      "description": "Advanced React, Next.js, and modern frontend development. Build performant, accessible web applications with industry experts.",
+      "date": "2025-04-15T09:00:00.000Z",
+      "location": "Austin, TX",
+      "price": 249.99,
+      "category": "[\"Frontend\",\"React\",\"JavaScript\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1593720213428-28a5b9e94613?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 245,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7", "speaker-10"]
+    },
+    {
+      "name": "Cybersecurity Expo 2025",
+      "description": "Comprehensive security conference covering threat detection, incident response, and zero-trust architectures. CEU credits available.",
+      "date": "2025-05-08T09:00:00.000Z",
+      "location": "Washington, DC",
+      "price": 599.99,
+      "category": "[\"Security\",\"Compliance\",\"Privacy\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800",
+      "maxAttendees": 1000,
+      "currentAttendees": 782,
+      "isFeatured": true,
+      "speakerIds": ["speaker-4"]
+    },
+    {
+      "name": "Data Engineering Summit",
+      "description": "Build robust data pipelines and modern data stacks. Topics include data warehousing, ETL, real-time streaming, and analytics.",
+      "date": "2025-06-12T09:00:00.000Z",
+      "location": "New York, NY",
+      "price": 449.99,
+      "category": "[\"Data\",\"Analytics\",\"Engineering\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "maxAttendees": 450,
+      "currentAttendees": 367,
+      "isFeatured": false,
+      "speakerIds": ["speaker-3", "speaker-11"]
+    },
+    {
+      "name": "Mobile Dev Conference",
+      "description": "Cross-platform mobile development with React Native, Flutter, and native iOS/Android. Performance optimization and app store strategies.",
+      "date": "2025-07-22T09:00:00.000Z",
+      "location": "Los Angeles, CA",
+      "price": 349.99,
+      "category": "[\"Mobile\",\"iOS\",\"Android\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 289,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7", "speaker-10"]
+    },
+    {
+      "name": "Startup Tech Stack Day",
+      "description": "Free community event for startup founders and early-stage engineers. Learn how to build MVPs fast and scale efficiently.",
+      "date": "2025-08-05T09:00:00.000Z",
+      "location": "Denver, CO",
+      "price": 0,
+      "category": "[\"Startups\",\"Community\",\"Entrepreneurship\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800",
+      "maxAttendees": 200,
+      "currentAttendees": 156,
+      "isFeatured": false,
+      "speakerIds": ["speaker-6", "speaker-5"]
+    },
+    {
+      "name": "Web3 & Blockchain Summit",
+      "description": "Decentralized applications, smart contracts, DeFi, and NFTs. Learn from pioneers building the future of the decentralized web.",
+      "date": "2025-09-18T09:00:00.000Z",
+      "location": "Miami, FL",
+      "price": 799.99,
+      "category": "[\"Blockchain\",\"Web3\",\"Cryptocurrency\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800",
+      "maxAttendees": 1200,
+      "currentAttendees": 945,
+      "isFeatured": true,
+      "speakerIds": ["speaker-12", "speaker-6"]
+    },
+    {
+      "name": "DevOps Days 2025",
+      "description": "CI/CD, containerization, Kubernetes orchestration, and infrastructure as code. Transform your deployment processes.",
+      "date": "2025-10-14T09:00:00.000Z",
+      "location": "Portland, OR",
+      "price": 299.99,
+      "category": "[\"DevOps\",\"CI/CD\",\"Infrastructure\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 267,
+      "isFeatured": false,
+      "speakerIds": ["speaker-9", "speaker-2"]
+    },
+    {
+      "name": "Quantum Computing Symposium",
+      "description": "Academic and industry insights into quantum algorithms, quantum cryptography, and practical quantum computing applications.",
+      "date": "2025-11-20T09:00:00.000Z",
+      "location": "Cambridge, MA",
+      "price": 899.99,
+      "category": "[\"Quantum\",\"Research\",\"Computer Science\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "maxAttendees": 250,
+      "currentAttendees": 178,
+      "isFeatured": false,
+      "speakerIds": ["speaker-8", "speaker-1"]
+    },
+    {
+      "name": "Tech Leadership Forum",
+      "description": "For CTOs, VPs of Engineering, and tech directors. Strategic leadership, team building, and navigating organizational challenges.",
+      "date": "2024-12-20T09:00:00.000Z",
+      "location": "Chicago, IL",
+      "price": 999.99,
+      "category": "[\"Leadership\",\"Management\",\"Strategy\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800",
+      "maxAttendees": 150,
+      "currentAttendees": 134,
+      "isFeatured": true,
+      "speakerIds": ["speaker-6", "speaker-3", "speaker-10"]
+    }
+  ],
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "emailVerified": "2024-01-15T10:00:00.000Z",
+      "image": "https://preview.redd.it/granny-weatherwax-says-v0-g71jls4q9eee1.jpeg?auto=webp&s=4a7289eba4575a19286eb21678e822d112802280"
+    },
+    {
+      "id": "user-2",
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "emailVerified": "2024-02-20T10:00:00.000Z",
+      "image": "https://static.wikia.nocookie.net/firstlaw/images/8/8c/Orso_mmarsloud.png/revision/latest?cb=20230316005611"
+    },
+    {
+      "id": "user-3",
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
+      "emailVerified": "2024-03-10T10:00:00.000Z",
+      "image": "https://i0.wp.com/terrypratchett.com/management/wp-content/uploads/2021/05/vimes.jpg?resize=1000%2C1000&ssl=1"
+    },
+    {
+      "id": "user-4",
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "emailVerified": null,
+      "image": "https://static.wikia.nocookie.net/inconsistently-heinous/images/3/37/Glokta.jpg/revision/latest?cb=20211231100613"
+    },
+    {
+      "id": "user-5",
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
+      "emailVerified": "2024-04-05T10:00:00.000Z",
+      "image": "https://blenderartists.org/uploads/default/original/4X/f/6/d/f6d9368e7c45e96d6b229244ded71df537d9f772.jpeg"
+    }
+  ],
+  "registrations": [
+    {
+      "userId": "user-1",
+      "conferenceId": 0,
+      "registeredAt": "2024-10-01T14:30:00.000Z"
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 1,
+      "registeredAt": "2024-10-05T09:15:00.000Z"
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 4,
+      "registeredAt": "2024-10-10T11:00:00.000Z"
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 0,
+      "registeredAt": "2024-10-02T16:45:00.000Z"
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 3,
+      "registeredAt": "2024-10-08T10:30:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 1,
+      "registeredAt": "2024-10-03T13:20:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 2,
+      "registeredAt": "2024-10-04T15:00:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 8,
+      "registeredAt": "2024-10-09T12:00:00.000Z"
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 5,
+      "registeredAt": "2024-10-06T08:45:00.000Z"
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 9,
+      "registeredAt": "2024-10-11T14:15:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 7,
+      "registeredAt": "2024-10-07T17:30:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 10,
+      "registeredAt": "2024-10-12T10:00:00.000Z"
+    }
+  ]
+}
