@@ -1,0 +1,19 @@
+<svg id="logo-icon-dark" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer hexagon -->
+                <path d="M60 10 L95 32.5 L95 77.5 L60 100 L25 77.5 L25 32.5 Z" stroke="#818CF8" stroke-width="4" fill="none"/>
+                
+                <!-- Inner connecting nodes -->
+                <circle cx="60" cy="55" r="8" fill="#818CF8"/>
+                <circle cx="45" cy="40" r="6" fill="#F472B6"/>
+                <circle cx="75" cy="40" r="6" fill="#F472B6"/>
+                <circle cx="45" cy="70" r="6" fill="#A78BFA"/>
+                <circle cx="75" cy="70" r="6" fill="#A78BFA"/>
+                
+                <!-- Connection lines -->
+                <line x1="60" y1="55" x2="45" y2="40" stroke="#818CF8" stroke-width="2" opacity="0.6"/>
+                <line x1="60" y1="55" x2="75" y2="40" stroke="#818CF8" stroke-width="2" opacity="0.6"/>
+                <line x1="60" y1="55" x2="45" y2="70" stroke="#818CF8" stroke-width="2" opacity="0.6"/>
+                <line x1="60" y1="55" x2="75" y2="70" stroke="#818CF8" stroke-width="2" opacity="0.6"/>
+                <line x1="45" y1="40" x2="75" y2="40" stroke="#F472B6" stroke-width="1.5" opacity="0.4"/>
+                <line x1="45" y1="70" x2="75" y2="70" stroke="#A78BFA" stroke-width="1.5" opacity="0.4"/>
+            </svg>
