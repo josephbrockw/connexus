@@ -777,116 +777,177 @@
     {
       "userId": "user-1",
       "conferenceId": 0,
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "+44 1234 567890",
+      "company": "Lancre Witches",
       "registeredAt": "2024-10-01T14:30:00.000Z"
     },
     {
       "userId": "user-1",
       "conferenceId": 1,
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
       "registeredAt": "2024-10-05T09:15:00.000Z"
     },
     {
       "userId": "user-1",
       "conferenceId": 4,
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "company": "Lancre Witches",
       "registeredAt": "2024-10-10T11:00:00.000Z"
     },
     {
       "userId": "user-1",
       "conferenceId": 13,
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
       "registeredAt": "2024-10-11T10:00:00.000Z"
     },
     {
       "userId": "user-1",
       "conferenceId": 20,
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "+44 1234 567890",
       "registeredAt": "2024-10-12T15:30:00.000Z"
     },
     {
       "userId": "user-2",
       "conferenceId": 0,
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "company": "The Union",
       "registeredAt": "2024-10-02T16:45:00.000Z"
     },
     {
       "userId": "user-2",
       "conferenceId": 3,
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
       "registeredAt": "2024-10-08T10:30:00.000Z"
     },
     {
       "userId": "user-2",
       "conferenceId": 27,
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "phone": "+1 555 0102",
+      "company": "The Union",
       "registeredAt": "2024-10-13T11:00:00.000Z"
     },
     {
       "userId": "user-2",
       "conferenceId": 33,
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
       "registeredAt": "2024-10-14T14:20:00.000Z"
     },
     {
       "userId": "user-3",
       "conferenceId": 1,
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
+      "company": "Ankh-Morpork City Watch",
       "registeredAt": "2024-10-03T13:20:00.000Z"
     },
     {
       "userId": "user-3",
       "conferenceId": 2,
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
       "registeredAt": "2024-10-04T15:00:00.000Z"
     },
     {
       "userId": "user-3",
       "conferenceId": 8,
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
+      "phone": "+1 555 0103",
+      "company": "City Watch",
       "registeredAt": "2024-10-09T12:00:00.000Z"
     },
     {
       "userId": "user-3",
       "conferenceId": 18,
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
       "registeredAt": "2024-10-15T09:30:00.000Z"
     },
     {
       "userId": "user-3",
       "conferenceId": 25,
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
       "registeredAt": "2024-10-16T16:00:00.000Z"
     },
     {
       "userId": "user-4",
       "conferenceId": 5,
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "company": "The Inquisition",
       "registeredAt": "2024-10-06T08:45:00.000Z"
     },
     {
       "userId": "user-4",
       "conferenceId": 9,
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
       "registeredAt": "2024-10-11T14:15:00.000Z"
     },
     {
       "userId": "user-4",
       "conferenceId": 35,
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "phone": "+1 555 0104",
       "registeredAt": "2024-10-17T10:45:00.000Z"
     },
     {
       "userId": "user-4",
       "conferenceId": 42,
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
       "registeredAt": "2024-10-18T13:00:00.000Z"
     },
     {
       "userId": "user-5",
       "conferenceId": 7,
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
       "registeredAt": "2024-10-07T17:30:00.000Z"
     },
     {
       "userId": "user-5",
       "conferenceId": 10,
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
+      "company": "Lancre Witches",
       "registeredAt": "2024-10-12T10:00:00.000Z"
     },
     {
       "userId": "user-5",
       "conferenceId": 15,
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
+      "phone": "+44 1234 567891",
       "registeredAt": "2024-10-19T11:15:00.000Z"
     },
     {
       "userId": "user-5",
       "conferenceId": 30,
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
       "registeredAt": "2024-10-20T14:45:00.000Z"
     },
     {
       "userId": "user-5",
       "conferenceId": 48,
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
+      "company": "Lancre Witches",
       "registeredAt": "2024-10-21T09:00:00.000Z"
     }
   ],

@@ -14,11 +14,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { conferenceId } = await request.json();
+    const { conferenceId, name, email, phone, company } = await request.json();
 
     if (!conferenceId) {
       return NextResponse.json(
         { error: 'Conference ID is required' },
+        { status: 400 }
+      );
+    }
+
+    if (!name || !email) {
+      return NextResponse.json(
+        { error: 'Name and email are required' },
         { status: 400 }
       );
     }
@@ -69,6 +76,10 @@ export async function POST(request: NextRequest) {
         data: {
           userId: session.user.id,
           conferenceId,
+          name,
+          email,
+          phone: phone || null,
+          company: company || null,
         },
       }),
       db.conference.update({

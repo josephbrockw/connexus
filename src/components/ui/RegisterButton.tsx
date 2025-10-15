@@ -2,16 +2,21 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { CheckCircle, Loader2 } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { ConfirmationModal } from './ConfirmationModal';
+import { RegistrationModal, RegistrationFormData } from './RegistrationModal';
 
 interface RegisterButtonProps {
   conferenceId: string;
   isRegistered: boolean;
   isSoldOut: boolean;
+  userData?: {
+    name?: string | null;
+    email?: string | null;
+  };
 }
 
-export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: RegisterButtonProps) {
+export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData }: RegisterButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [showRegisterModal, setShowRegisterModal] = useState(false);
   const [showUnregisterModal, setShowUnregisterModal] = useState(false);
@@ -21,7 +26,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
     setShowRegisterModal(true);
   };
 
-  const handleRegisterConfirm = async () => {
+  const handleRegisterSubmit = async (formData: RegistrationFormData) => {
     setIsLoading(true);
     
     try {
@@ -30,7 +35,10 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ conferenceId }),
+        body: JSON.stringify({ 
+          conferenceId,
+          ...formData 
+        }),
       });
 
       const data = await response.json();
@@ -44,6 +52,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
     } catch (error) {
       console.error('Registration error:', error);
       alert(error instanceof Error ? error.message : 'Failed to register for conference');
+      throw error;
     } finally {
       setIsLoading(false);
     }
@@ -127,16 +136,12 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
         {isSoldOut ? 'Sold Out' : 'Register Now'}
       </button>
 
-      <ConfirmationModal
+      <RegistrationModal
         isOpen={showRegisterModal}
         onClose={() => setShowRegisterModal(false)}
-        onConfirm={handleRegisterConfirm}
-        title="Confirm Registration"
-        message="Are you ready to register for this conference? You'll receive a confirmation email with all the details."
-        confirmText="Yes, Register Me"
-        cancelText="Cancel"
-        variant="success"
+        onSubmit={handleRegisterSubmit}
         isLoading={isLoading}
+        userData={userData}
       />
     </>
   );

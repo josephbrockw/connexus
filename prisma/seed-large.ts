@@ -81,11 +81,16 @@ async function main() {
 
   // Create registrations
   for (const regData of seedData.registrations) {
+    const { userId, conferenceId, name, email, phone, company, registeredAt } = regData as any;
     await db.registration.create({
       data: {
-        userId: userMap.get(regData.userId)!,
-        conferenceId: conferenceIds[regData.conferenceId],
-        registeredAt: new Date()
+        userId: userMap.get(userId)!,
+        conferenceId: conferenceIds[conferenceId],
+        name,
+        email,
+        phone: phone || null,
+        company: company || null,
+        registeredAt: new Date(registeredAt)
       }
     });
   }

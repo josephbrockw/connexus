@@ -113,6 +113,12 @@ model Registration {
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   conference Conference @relation(fields: [conferenceId], references: [id], onDelete: Cascade)
   
+  // Registration details
+  name         String
+  email        String
+  phone        String?
+  company      String?
+  
   registeredAt DateTime @default(now())
   
   @@unique([userId, conferenceId])

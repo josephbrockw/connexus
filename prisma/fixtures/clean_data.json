@@ -296,62 +296,110 @@
     {
       "userId": "user-1",
       "conferenceId": 0,
-      "registeredAt": "2024-10-01T14:30:00.000Z"
+      "registeredAt": "2024-10-01T14:30:00.000Z",
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "555-1234",
+      "company": "Lancre.gov"
     },
     {
       "userId": "user-1",
       "conferenceId": 1,
-      "registeredAt": "2024-10-05T09:15:00.000Z"
+      "registeredAt": "2024-10-05T09:15:00.000Z",
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "phone": "555-5678",
+      "company": "The Union.gov"
     },
     {
       "userId": "user-1",
       "conferenceId": 4,
-      "registeredAt": "2024-10-10T11:00:00.000Z"
+      "registeredAt": "2024-10-10T11:00:00.000Z",
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "phone": "555-9012",
+      "company": "Inquisition.gov"
     },
     {
       "userId": "user-2",
       "conferenceId": 0,
-      "registeredAt": "2024-10-02T16:45:00.000Z"
+      "registeredAt": "2024-10-02T16:45:00.000Z",
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "phone": "555-5678",
+      "company": "The Union.gov"
     },
     {
       "userId": "user-2",
       "conferenceId": 3,
-      "registeredAt": "2024-10-08T10:30:00.000Z"
+      "registeredAt": "2024-10-08T10:30:00.000Z",
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "phone": "555-9012",
+      "company": "Inquisition.gov"
     },
     {
       "userId": "user-3",
       "conferenceId": 1,
-      "registeredAt": "2024-10-03T13:20:00.000Z"
+      "registeredAt": "2024-10-03T13:20:00.000Z",
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "555-1234",
+      "company": "Lancre.gov"
     },
     {
       "userId": "user-3",
       "conferenceId": 2,
-      "registeredAt": "2024-10-04T15:00:00.000Z"
+      "registeredAt": "2024-10-04T15:00:00.000Z",
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "phone": "555-5678",
+      "company": "The Union.gov"
     },
     {
       "userId": "user-3",
       "conferenceId": 8,
-      "registeredAt": "2024-10-09T12:00:00.000Z"
+      "registeredAt": "2024-10-09T12:00:00.000Z",
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "555-1234",
+      "company": "Lancre.gov"
     },
     {
       "userId": "user-4",
       "conferenceId": 5,
-      "registeredAt": "2024-10-06T08:45:00.000Z"
+      "registeredAt": "2024-10-06T08:45:00.000Z",
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "phone": "555-9012",
+      "company": "Inquisition.gov"
     },
     {
       "userId": "user-4",
       "conferenceId": 9,
-      "registeredAt": "2024-10-11T14:15:00.000Z"
+      "registeredAt": "2024-10-11T14:15:00.000Z",
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "555-1234",
+      "company": "Lancre.gov"
     },
     {
       "userId": "user-5",
       "conferenceId": 7,
-      "registeredAt": "2024-10-07T17:30:00.000Z"
+      "registeredAt": "2024-10-07T17:30:00.000Z",
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "phone": "555-5678",
+      "company": "The Union.gov"
     },
     {
       "userId": "user-5",
       "conferenceId": 10,
-      "registeredAt": "2024-10-12T10:00:00.000Z"
+      "registeredAt": "2024-10-12T10:00:00.000Z",
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "phone": "555-1234",
+      "company": "Lancre.gov"
     }
   ]
 }

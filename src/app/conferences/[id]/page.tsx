@@ -86,7 +86,7 @@ export default async function ConferenceDetailPage({ params }: ConferenceDetailP
       <div className="container mx-auto px-4 -mt-20 relative z-10">
         <div className="max-w-5xl mx-auto">
           {/* Main Card */}
-          <div className="bg-surface/95 backdrop-blur-lg rounded-2xl border border-border shadow-xl p-8 mb-8">
+          <div className="bg-surface/95 rounded-2xl border border-border shadow-xl p-8 mb-8">
             {/* Title & Categories */}
             <div className="mb-6">
               <h1 className="text-4xl font-bold text-text-heading mb-4">
@@ -229,6 +229,10 @@ export default async function ConferenceDetailPage({ params }: ConferenceDetailP
                 conferenceId={conference.id}
                 isRegistered={isRegistered}
                 isSoldOut={isSoldOut}
+                userData={{
+                  name: session.user.name,
+                  email: session.user.email,
+                }}
               />
             </div>
           </div>
