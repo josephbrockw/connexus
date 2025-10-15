@@ -68,8 +68,8 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
   const percentFull = (conference.currentAttendees / conference.maxAttendees) * 100;
 
   return (
-    <Link href={`/conferences/${conference.id}`} className="block cursor-pointer">
-      <div className="group relative overflow-hidden rounded-xl border border-border bg-surface hover:shadow-lg transition-all duration-300">
+    <Link href={`/conferences/${conference.id}`} className="block cursor-pointer h-full">
+      <div className="group relative overflow-hidden rounded-xl border border-border bg-surface hover:shadow-lg transition-all duration-300 h-full flex flex-col">
         {/* Featured Badge */}
         {conference.isFeatured && (
           <div className="absolute top-4 left-4 z-10 bg-accent text-white px-3 py-1 rounded-full text-xs font-semibold">
@@ -108,12 +108,12 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
         </div>
 
         {/* Content */}
-        <div className="p-5">
+        <div className="p-5 flex-1 flex flex-col">
           <h3 className="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors line-clamp-1">
             {conference.name}
           </h3>
           
-          <p className="text-sm text-text-secondary mb-4 line-clamp-2">
+          <p className="text-sm text-text-secondary mb-4 line-clamp-2 min-h-[2.5rem]">
             {conference.description}
           </p>
 
@@ -167,7 +167,7 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
           </div>
 
           {/* Categories */}
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-4 min-h-[2rem]">
             {categories.slice(0, 3).map((cat) => (
               <span
                 key={cat}
@@ -184,7 +184,7 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
           </div>
 
           {/* Price & CTA */}
-          <div className="flex items-center justify-between pt-4 border-t border-border">
+          <div className="flex items-center justify-between pt-4 border-t border-border mt-auto">
             <div className="flex items-center gap-1">
               <DollarSign className="w-5 h-5 text-success" />
               <span className="text-2xl font-bold text-text">
