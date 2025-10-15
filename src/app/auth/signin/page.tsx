@@ -3,9 +3,12 @@
 import { signIn, getProviders } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
+import Image from 'next/image'
+import { Github } from 'lucide-react'
 
 export default function SignIn() {
   const [providers, setProviders] = useState<any>(null)
+  const [isLoading, setIsLoading] = useState(false)
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get('callbackUrl') || '/'
 
@@ -17,30 +20,85 @@ export default function SignIn() {
     setAuthProviders()
   }, [])
 
+  const handleSignIn = async (providerId: string) => {
+    setIsLoading(true)
+    await signIn(providerId, { callbackUrl })
+  }
+
   if (!providers) {
-    return <div>Loading...</div>
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-text-secondary">Loading...</div>
+      </div>
+    )
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Sign in to your account
-          </h2>
-        </div>
-        <div className="mt-8 space-y-6">
-          {Object.values(providers).map((provider: any) => (
-            <div key={provider.name}>
+    <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
+      {/* Background gradient */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative w-full max-w-md">
+        {/* Card */}
+        <div className="bg-surface/80 backdrop-blur-lg rounded-2xl border border-border shadow-xl p-8">
+          {/* Logo */}
+          <div className="flex justify-center mb-8">
+            <Image
+              src="/images/connexus-icon-color.svg"
+              alt="ConNexus"
+              width={64}
+              height={64}
+              priority
+            />
+          </div>
+
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-text-heading mb-2">
+              Welcome to ConNexus
+            </h1>
+            <p className="text-text-secondary">
+              Sign in to discover and register for amazing tech conferences
+            </p>
+          </div>
+
+          {/* Sign-in buttons */}
+          <div className="space-y-4">
+            {Object.values(providers).map((provider: any) => (
               <button
-                onClick={() => signIn(provider.id, { callbackUrl })}
-                className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                key={provider.name}
+                onClick={() => handleSignIn(provider.id)}
+                disabled={isLoading}
+                className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-primary to-accent text-white font-medium rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Sign in with {provider.name}
+                {provider.name.toLowerCase() === 'github' && (
+                  <Github className="w-5 h-5" />
+                )}
+                {isLoading ? (
+                  'Signing in...'
+                ) : (
+                  `Sign in with ${provider.name}`
+                )}
               </button>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Footer text */}
+          <p className="mt-8 text-center text-sm text-text-secondary">
+            By signing in, you agree to our Terms of Service and Privacy Policy
+          </p>
         </div>
+
+        {/* Additional info */}
+        <p className="mt-6 text-center text-sm text-text-secondary">
+          New to ConNexus?{' '}
+          <span className="text-primary font-medium">
+            Sign in to get started
+          </span>
+        </p>
       </div>
     </div>
   )
