@@ -11,8 +11,10 @@
     "start": "next start",
     "lint": "eslint",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:large": "tsx prisma/seed-large.ts",
     "db:push": "prisma db push",
     "db:fresh": "rm -f prisma/dev.db && prisma db push && npm run db:seed",
+    "db:fresh:large": "rm -f prisma/dev.db && prisma db push && npm run db:seed:large",
     "db:studio": "prisma studio"
   },
   "dependencies": {

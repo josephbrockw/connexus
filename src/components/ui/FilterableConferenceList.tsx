@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { ConferenceFilters } from './ConferenceFilters';
 import { ConferenceCard } from './ConferenceCard';
 import { ConferenceFilters as FilterType, Conference } from '@/lib/filterConferences';
@@ -28,65 +28,114 @@ export function FilterableConferenceList({
   
   const [conferences, setConferences] = useState<Conference[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [total, setTotal] = useState(0);
+  const [offset, setOffset] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
+  const observerTarget = useRef<HTMLDivElement>(null);
   
   // Debounce search query to avoid excessive API calls
   const debouncedSearchQuery = useDebounce(filters.searchQuery, 500);
 
-  // Fetch conferences from API when filters change
-  useEffect(() => {
-    const fetchConferences = async () => {
+  // Fetch conferences from API
+  const fetchConferences = useCallback(async (currentOffset: number, append: boolean = false) => {
+    if (append) {
+      setIsLoadingMore(true);
+    } else {
       setIsLoading(true);
+    }
+    
+    try {
+      // Build query params
+      const params = new URLSearchParams();
       
-      try {
-        // Build query params
-        const params = new URLSearchParams();
-        
-        if (filters.searchQuery) {
-          params.set('search', filters.searchQuery);
-        }
-        
-        if (filters.categories.length > 0) {
-          params.set('categories', filters.categories.join(','));
-        }
-        
-        if (filters.dateRange.start) {
-          params.set('startDate', filters.dateRange.start.toISOString());
-        }
-        
-        if (filters.dateRange.end) {
-          params.set('endDate', filters.dateRange.end.toISOString());
-        }
-        
-        if (filters.priceRange.min > 0) {
-          params.set('minPrice', filters.priceRange.min.toString());
-        }
-        
-        if (filters.priceRange.max < Infinity) {
-          params.set('maxPrice', filters.priceRange.max.toString());
-        }
-        
-        // Fetch from API
-        const response = await fetch(`/api/conferences/search?${params.toString()}`);
-        
-        if (!response.ok) {
-          throw new Error('Failed to fetch conferences');
-        }
-        
-        const data = await response.json();
+      if (debouncedSearchQuery) {
+        params.set('search', debouncedSearchQuery);
+      }
+      
+      if (filters.categories.length > 0) {
+        params.set('categories', filters.categories.join(','));
+      }
+      
+      if (filters.dateRange.start) {
+        params.set('startDate', filters.dateRange.start.toISOString());
+      }
+      
+      if (filters.dateRange.end) {
+        params.set('endDate', filters.dateRange.end.toISOString());
+      }
+      
+      if (filters.priceRange.min > 0) {
+        params.set('minPrice', filters.priceRange.min.toString());
+      }
+      
+      if (filters.priceRange.max < Infinity) {
+        params.set('maxPrice', filters.priceRange.max.toString());
+      }
+      
+      // Add pagination params
+      params.set('limit', '15');
+      params.set('offset', currentOffset.toString());
+      
+      // Fetch from API
+      const response = await fetch(`/api/conferences/search?${params.toString()}`);
+      
+      if (!response.ok) {
+        throw new Error('Failed to fetch conferences');
+      }
+      
+      const data = await response.json();
+      
+      if (append) {
+        setConferences(prev => [...prev, ...data.conferences]);
+      } else {
         setConferences(data.conferences);
-        setTotal(data.pagination.total);
-      } catch (error) {
-        console.error('Error fetching conferences:', error);
+      }
+      
+      setTotal(data.pagination.total);
+      setHasMore(data.pagination.hasMore);
+    } catch (error) {
+      console.error('Error fetching conferences:', error);
+      if (!append) {
         setConferences([]);
         setTotal(0);
-      } finally {
-        setIsLoading(false);
+      }
+    } finally {
+      setIsLoading(false);
+      setIsLoadingMore(false);
+    }
+  }, [debouncedSearchQuery, filters.categories, filters.dateRange, filters.priceRange]);
+
+  // Reset and fetch when filters change
+  useEffect(() => {
+    setOffset(0);
+    fetchConferences(0, false);
+  }, [fetchConferences]);
+
+  // Infinite scroll observer
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !isLoading && !isLoadingMore) {
+          const newOffset = offset + 15;
+          setOffset(newOffset);
+          fetchConferences(newOffset, true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    const currentTarget = observerTarget.current;
+    if (currentTarget) {
+      observer.observe(currentTarget);
+    }
+
+    return () => {
+      if (currentTarget) {
+        observer.unobserve(currentTarget);
       }
     };
-    
-    fetchConferences();
-  }, [debouncedSearchQuery, filters.categories, filters.dateRange, filters.priceRange]);
+  }, [hasMore, isLoading, isLoadingMore, offset, fetchConferences]);
 
   return (
     <>
@@ -132,6 +181,18 @@ export function FilterableConferenceList({
               );
             })}
           </div>
+
+          {/* Infinite scroll trigger */}
+          {hasMore && (
+            <div ref={observerTarget} className="py-8 flex justify-center">
+              {isLoadingMore && (
+                <div className="flex items-center gap-2 text-text-secondary">
+                  <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                  <span>Loading more...</span>
+                </div>
+              )}
+            </div>
+          )}
         </>
       )}
     </>

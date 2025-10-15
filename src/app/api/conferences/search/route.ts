@@ -35,8 +35,8 @@ export async function GET(request: NextRequest) {
       ? Number(searchParams.get('maxPrice'))
       : Infinity;
 
-    // Pagination parameters (for future infinite scroll)
-    const limit = searchParams.get('limit') ? Number(searchParams.get('limit')) : 50;
+    // Pagination parameters
+    const limit = searchParams.get('limit') ? Number(searchParams.get('limit')) : 15;
     const offset = searchParams.get('offset') ? Number(searchParams.get('offset')) : 0;
 
     // Fetch all conferences from database
