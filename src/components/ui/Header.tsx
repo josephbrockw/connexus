@@ -56,52 +56,54 @@ export function Header() {
           <ThemeToggle />
           
           {/* User Menu */}
-          <div className="relative" ref={menuRef}>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors"
-              aria-label="User menu"
-              aria-expanded={isMenuOpen}
-            >
-              {session?.user?.image ? (
-                <Image
-                  src={session.user.image}
-                  alt={session.user.name || 'User'}
-                  width={40}
-                  height={40}
-                  className="w-10 h-10 rounded-full"
-                />
-              ) : (
-                <User className="w-5 h-5" />
-              )}
-            </button>
+          {session && (
+            <div className="relative" ref={menuRef}>
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white hover:bg-primary-dark transition-colors cursor-pointer"
+                aria-label="User menu"
+                aria-expanded={isMenuOpen}
+              >
+                {session?.user?.image ? (
+                  <Image
+                    src={session.user.image}
+                    alt={session.user.name || 'User'}
+                    width={40}
+                    height={40}
+                    className="w-10 h-10 rounded-full cursor-pointer"
+                  />
+                ) : (
+                  <User className="w-5 h-5 cursor-pointer" />
+                )}
+              </button>
 
-            {/* Dropdown Menu */}
-            {isMenuOpen && (
-              <div className="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-surface shadow-lg">
-                <div className="py-1">
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center gap-3 px-4 py-3 text-sm text-text hover:bg-background transition-colors"
-                  >
-                    <LayoutDashboard className="w-4 h-4 text-primary" />
-                    <span>Dashboard</span>
-                  </Link>
-                  
-                  <div className="border-t border-border my-1" />
-                  
-                  <button
-                    onClick={handleLogout}
-                    className="flex items-center gap-3 px-4 py-3 text-sm text-error hover:bg-background transition-colors w-full text-left"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Logout</span>
-                  </button>
+              {/* Dropdown Menu */}
+              {isMenuOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-lg border border-border bg-surface shadow-lg">
+                  <div className="py-1">
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-sm text-text hover:bg-background transition-colors"
+                    >
+                      <LayoutDashboard className="w-4 h-4 text-primary" />
+                      <span>Dashboard</span>
+                    </Link>
+                    
+                    <div className="border-t border-border my-1" />
+                    
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center gap-3 px-4 py-3 text-sm text-error hover:bg-background transition-colors w-full text-left cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span>Logout</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </header>

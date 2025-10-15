@@ -72,7 +72,7 @@ export default function SignIn() {
                 key={provider.name}
                 onClick={() => handleSignIn(provider.id)}
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-primary to-accent text-white font-medium rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-primary to-accent text-white font-medium rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {provider.name.toLowerCase() === 'github' && (
                   <Github className="w-5 h-5" />
