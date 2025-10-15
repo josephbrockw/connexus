@@ -1,7 +1,16 @@
 import { ConferenceList } from '@/components/ui/ConferenceList';
 import { Suspense } from 'react';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/auth';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
+export default async function Home() {
+  const session = await getServerSession(authOptions);
+  
+  if (!session) {
+    redirect('/api/auth/signin');
+  }
+
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">

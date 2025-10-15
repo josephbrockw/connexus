@@ -2,7 +2,7 @@ import { db } from '@/db';
 import seedData from './fixtures/clean_data.json'
 
 async function main() {
-console.log('🌱 Starting database seed...')
+console.log('Starting database seed...')
 
   // Clear existing data
   await db.registration.deleteMany()

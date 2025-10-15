@@ -1,6 +1,6 @@
 'use client';
 
-import { ThemeProvider } from '@/components/ThemeProvider';
+import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { Header } from '@/components/ui/Header';
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {

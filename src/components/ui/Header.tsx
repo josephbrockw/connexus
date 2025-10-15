@@ -3,11 +3,13 @@
 import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useTheme } from '@/components/ThemeProvider';
+import { useSession, signOut } from 'next-auth/react';
+import { useTheme } from '@/components/providers/ThemeProvider';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { User, LogOut, LayoutDashboard } from 'lucide-react';
 
 export function Header() {
+  const { data: session } = useSession();
   const { theme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -26,10 +28,9 @@ export function Header() {
     }
   }, [isMenuOpen]);
 
-  const handleLogout = () => {
-    // TODO: Implement logout logic with NextAuth
-    console.log('Logout clicked');
+  const handleLogout = async () => {
     setIsMenuOpen(false);
+    await signOut({ callbackUrl: '/' });
   };
 
   return (
@@ -62,7 +63,17 @@ export function Header() {
               aria-label="User menu"
               aria-expanded={isMenuOpen}
             >
-              <User className="w-5 h-5" />
+              {session?.user?.image ? (
+                <Image
+                  src={session.user.image}
+                  alt={session.user.name || 'User'}
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-full"
+                />
+              ) : (
+                <User className="w-5 h-5" />
+              )}
             </button>
 
             {/* Dropdown Menu */}
