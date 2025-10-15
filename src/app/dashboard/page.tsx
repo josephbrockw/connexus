@@ -2,10 +2,11 @@ import { db } from '@/db';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
 import { redirect } from 'next/navigation';
-import { Calendar, Heart, User as UserIcon } from 'lucide-react';
+import { Calendar, Heart } from 'lucide-react';
 import { RegisteredConferences } from '@/components/dashboard/RegisteredConferences';
 import { FavoriteConferences } from '@/components/dashboard/FavoriteConferences';
 import { UserProfile } from '@/components/dashboard/UserProfile';
+import { StatCard } from '@/components/ui/StatCard';
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -80,47 +81,26 @@ export default async function DashboardPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-surface rounded-xl border border-border p-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-full bg-primary/10">
-                <Calendar className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-text">
-                  {upcomingRegistrations.length}
-                </p>
-                <p className="text-sm text-text-secondary">Upcoming Events</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-surface rounded-xl border border-border p-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-full bg-accent/10">
-                <Calendar className="w-6 h-6 text-accent" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-text">
-                  {stats?._count.registrations || 0}
-                </p>
-                <p className="text-sm text-text-secondary">Total Registered</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-surface rounded-xl border border-border p-6">
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-full bg-secondary/10">
-                <Heart className="w-6 h-6 text-secondary" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-text">
-                  {stats?._count.favorites || 0}
-                </p>
-                <p className="text-sm text-text-secondary">Favorites</p>
-              </div>
-            </div>
-          </div>
+          <StatCard
+            icon={Calendar}
+            value={upcomingRegistrations.length}
+            label="Upcoming Events"
+            iconColor="primary"
+          />
+          
+          <StatCard
+            icon={Calendar}
+            value={stats?._count.registrations || 0}
+            label="Total Registered"
+            iconColor="accent"
+          />
+          
+          <StatCard
+            icon={Heart}
+            value={stats?._count.favorites || 0}
+            label="Favorites"
+            iconColor="secondary"
+          />
         </div>
 
         {/* Main Content Grid */}
