@@ -52,6 +52,7 @@ model User {
   
   // App fields
   registrations Registration[]
+  favorites     Favorite[]
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -81,6 +82,7 @@ model Conference {
   
   speakers      Speaker[]
   registrations Registration[]
+  favorites     Favorite[]
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -112,6 +114,21 @@ model Registration {
   conference Conference @relation(fields: [conferenceId], references: [id], onDelete: Cascade)
   
   registeredAt DateTime @default(now())
+  
+  @@unique([userId, conferenceId])
+  @@index([userId])
+  @@index([conferenceId])
+}
+
+model Favorite {
+  id           String   @id @default(cuid())
+  userId       String
+  conferenceId String
+  
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  conference Conference @relation(fields: [conferenceId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
   
   @@unique([userId, conferenceId])
   @@index([userId])
