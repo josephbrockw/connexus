@@ -40,17 +40,20 @@ export function RegisteredConferences({ registrations, userId }: RegisteredConfe
   const getTimeUntil = (date: Date) => {
     const now = new Date();
     const eventDate = new Date(date);
+    
+    // Set both dates to midnight for accurate day comparison
+    now.setHours(0, 0, 0, 0);
+    eventDate.setHours(0, 0, 0, 0);
+    
     const diff = eventDate.getTime() - now.getTime();
-    
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     
-    if (days > 0) {
-      return `${days} day${days !== 1 ? 's' : ''} ${hours}h`;
-    } else if (hours > 0) {
-      return `${hours} hour${hours !== 1 ? 's' : ''}`;
+    if (days === 0) {
+      return 'Today';
+    } else if (days === 1) {
+      return 'Tomorrow';
     } else {
-      return 'Soon!';
+      return `${days} days`;
     }
   };
 

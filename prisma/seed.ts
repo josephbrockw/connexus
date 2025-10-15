@@ -1,6 +1,14 @@
 import { db } from '@/db';
 import seedData from './fixtures/clean_data.json'
 
+// Generate a random date between now and maxDays in the future
+function getRandomFutureDate(maxDays: number = 365): Date {
+  const futureDate = new Date();
+  const randomDays = Math.floor(Math.random() * maxDays) + 1;
+  futureDate.setDate(futureDate.getDate() + randomDays);
+  return futureDate;
+}
+
 async function main() {
 console.log('Starting database seed...')
 
@@ -50,7 +58,7 @@ console.log('Starting database seed...')
     const conference = await db.conference.create({
       data: {
         ...data,
-        date: new Date(data.date),
+        date: getRandomFutureDate(365), // Random date within next year
         speakers: {
           connect: speakerIds.map((id: string) => ({ 
             id: speakerMap.get(id) 
