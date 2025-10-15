@@ -1,7 +1,11 @@
 import { db } from '@/db';
 import { ConferenceCard } from './ConferenceCard';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/auth';
 
 export async function ConferenceList() {
+  const session = await getServerSession(authOptions);
+  
   const conferences = await db.conference.findMany({
     orderBy: [
       { isFeatured: 'desc' },
@@ -9,6 +13,13 @@ export async function ConferenceList() {
     ],
     include: {
       speakers: true,
+      ...(session?.user?.id && {
+        favorites: {
+          where: {
+            userId: session.user.id,
+          },
+        },
+      }),
     },
   });
 
@@ -27,9 +38,18 @@ export async function ConferenceList() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {conferences.map((conference) => (
-        <ConferenceCard key={conference.id} conference={conference} />
-      ))}
+      {conferences.map((conference) => {
+        const isFavorited = 'favorites' in conference && Array.isArray(conference.favorites) && conference.favorites.length > 0;
+        
+        return (
+          <ConferenceCard 
+            key={conference.id} 
+            conference={conference}
+            isFavorited={isFavorited}
+            userId={session?.user?.id}
+          />
+        );
+      })}
     </div>
   );
 }

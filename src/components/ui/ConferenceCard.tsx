@@ -1,6 +1,10 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, MapPin, Users, DollarSign } from 'lucide-react';
+import { Calendar, MapPin, Users, DollarSign, Heart } from 'lucide-react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 interface ConferenceCardProps {
   conference: {
@@ -16,9 +20,49 @@ interface ConferenceCardProps {
     currentAttendees: number;
     isFeatured: boolean;
   };
+  isFavorited?: boolean;
+  userId?: string;
 }
 
-export function ConferenceCard({ conference }: ConferenceCardProps) {
+export function ConferenceCard({ conference, isFavorited = false, userId }: ConferenceCardProps) {
+  const [isFavorite, setIsFavorite] = useState(isFavorited);
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const handleFavoriteClick = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (!userId) {
+      // Redirect to sign in if not authenticated
+      router.push('/auth/signin');
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const endpoint = isFavorite ? '/api/conferences/unfavorite' : '/api/conferences/favorite';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ conferenceId: conference.id }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update favorite');
+      }
+
+      setIsFavorite(!isFavorite);
+      router.refresh();
+    } catch (error) {
+      console.error('Error updating favorite:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   const categories = JSON.parse(conference.category) as string[];
   const spotsLeft = conference.maxAttendees - conference.currentAttendees;
   const percentFull = (conference.currentAttendees / conference.maxAttendees) * 100;
@@ -32,6 +76,20 @@ export function ConferenceCard({ conference }: ConferenceCardProps) {
             Featured
           </div>
         )}
+
+        {/* Favorite Button */}
+        <button
+          onClick={handleFavoriteClick}
+          disabled={isLoading}
+          className="absolute top-4 right-4 z-10 p-2 bg-surface/90 backdrop-blur-sm rounded-full border border-border hover:bg-surface hover:scale-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        >
+          <Heart
+            className={`w-5 h-5 transition-colors ${
+              isFavorite ? 'fill-secondary text-secondary' : 'text-text-secondary'
+            }`}
+          />
+        </button>
 
         {/* Image */}
         <div className="relative h-48 w-full overflow-hidden bg-surface">
