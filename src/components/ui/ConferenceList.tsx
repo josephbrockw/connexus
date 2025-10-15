@@ -1,25 +1,17 @@
 import { db } from '@/db';
-import { ConferenceCard } from './ConferenceCard';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
+import { FilterableConferenceList } from './FilterableConferenceList';
+import { getUniqueCategories, getPriceRange } from '@/lib/filterConferences';
 
 export async function ConferenceList() {
   const session = await getServerSession(authOptions);
   
+  // Only fetch minimal data to extract metadata (categories and price range)
   const conferences = await db.conference.findMany({
-    orderBy: [
-      { isFeatured: 'desc' },
-      { date: 'asc' }
-    ],
-    include: {
-      speakers: true,
-      ...(session?.user?.id && {
-        favorites: {
-          where: {
-            userId: session.user.id,
-          },
-        },
-      }),
+    select: {
+      category: true,
+      price: true,
     },
   });
 
@@ -36,20 +28,15 @@ export async function ConferenceList() {
     );
   }
 
+  // Extract metadata for filters
+  const availableCategories = getUniqueCategories(conferences as any);
+  const priceRange = getPriceRange(conferences as any);
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {conferences.map((conference) => {
-        const isFavorited = 'favorites' in conference && Array.isArray(conference.favorites) && conference.favorites.length > 0;
-        
-        return (
-          <ConferenceCard 
-            key={conference.id} 
-            conference={conference}
-            isFavorited={isFavorited}
-            userId={session?.user?.id}
-          />
-        );
-      })}
-    </div>
+    <FilterableConferenceList
+      availableCategories={availableCategories}
+      priceRange={priceRange}
+      userId={session?.user?.id}
+    />
   );
 }
