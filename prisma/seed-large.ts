@@ -64,7 +64,7 @@ async function main() {
     const conference = await db.conference.create({
       data: {
         ...data,
-        category: JSON.stringify(category),
+        category: category, // Already a JSON string in the fixture
         imageUrl: null,
         date: getRandomFutureDate(365), // Random date within next year
         speakers: {
@@ -104,7 +104,6 @@ async function main() {
 
   console.log(`Created ${seedData.favorites.length} favorites`);
   console.log('Large database seeded successfully!');
-  console.log(`\nTest user credentials:\nEmail: test@example.com`);
 }
 
 main()

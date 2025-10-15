@@ -1,100 +1,947 @@
 {
+  "speakers": [
+    {
+      "id": "speaker-1",
+      "name": "Dr. Sarah Chen",
+      "title": "Chief AI Researcher",
+      "company": "OpenMind AI",
+      "bio": "Pioneer in neural network architectures with over 15 years of experience in machine learning. Published 50+ papers on deep learning and computer vision.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=sarah"
+    },
+    {
+      "id": "speaker-2",
+      "name": "Marcus Rodriguez",
+      "title": "Senior Principal Engineer",
+      "company": "CloudScale",
+      "bio": "Expert in distributed systems and microservices architecture. Led infrastructure teams at Fortune 500 companies.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=marcus"
+    },
+    {
+      "id": "speaker-3",
+      "name": "Emily Thompson",
+      "title": "VP of Engineering",
+      "company": "DataFlow Inc",
+      "bio": "Specialized in real-time data processing and analytics platforms. Former lead at major tech companies.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=emily"
+    },
+    {
+      "id": "speaker-4",
+      "name": "James Park",
+      "title": "Security Architect",
+      "company": "CyberShield",
+      "bio": "Cybersecurity expert focusing on zero-trust architecture and cloud security. CISSP and CEH certified.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=james"
+    },
+    {
+      "id": "speaker-5",
+      "name": "Aisha Patel",
+      "title": "Director of Developer Relations",
+      "company": "DevTools Co",
+      "bio": "Passionate about developer experience and building thriving tech communities. Former Google Developer Advocate.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=aisha"
+    },
+    {
+      "id": "speaker-6",
+      "name": "Michael O'Brien",
+      "title": "CTO",
+      "company": "StartupHub",
+      "bio": "Serial entrepreneur and tech leader. Built and scaled engineering teams from 5 to 200+ engineers.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=michael"
+    },
+    {
+      "id": "speaker-7",
+      "name": "Yuki Tanaka",
+      "title": "Lead Frontend Architect",
+      "company": "WebInnovate",
+      "bio": "React core contributor and performance optimization specialist. Creator of popular open-source UI libraries.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=yuki"
+    },
+    {
+      "id": "speaker-8",
+      "name": "Dr. Robert Williams",
+      "title": "Research Scientist",
+      "company": "Quantum Labs",
+      "bio": "PhD in Computer Science specializing in quantum computing and cryptography. Published researcher with 30+ citations.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=robert"
+    },
+    {
+      "id": "speaker-9",
+      "name": "Sofia Martinez",
+      "title": "DevOps Lead",
+      "company": "CloudOps Pro",
+      "bio": "Kubernetes expert and CI/CD pipeline specialist. Helped companies reduce deployment time by 90%.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=sofia"
+    },
+    {
+      "id": "speaker-10",
+      "name": "David Kim",
+      "title": "Product Engineering Manager",
+      "company": "TechVentures",
+      "bio": "Focus on building user-centric products at scale. Experience leading cross-functional teams in agile environments.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=david"
+    },
+    {
+      "id": "speaker-11",
+      "name": "Lisa Anderson",
+      "title": "Data Science Director",
+      "company": "Analytics Pro",
+      "bio": "Expert in machine learning pipelines and predictive analytics. Transformed data strategies for enterprise clients.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=lisa"
+    },
+    {
+      "id": "speaker-12",
+      "name": "Ahmed Hassan",
+      "title": "Blockchain Engineer",
+      "company": "CryptoTech",
+      "bio": "Smart contract specialist and Web3 innovator. Built decentralized applications serving millions of users.",
+      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=ahmed"
+    }
+  ],
+  "conferences": [
+    {
+      "name": "TechMeet 2024",
+      "description": "The premier annual technology conference bringing together innovators, developers, and tech leaders from around the world. Featuring keynotes, workshops, and networking opportunities.",
+      "date": "2024-12-15T09:00:00.000Z",
+      "location": "San Francisco, CA",
+      "price": 299.99,
+      "category": "[\"Technology\",\"Innovation\",\"Networking\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 342,
+      "isFeatured": true,
+      "speakerIds": ["speaker-1", "speaker-2", "speaker-5"]
+    },
+    {
+      "name": "AI Summit 2025",
+      "description": "Explore the future of artificial intelligence with leading researchers and practitioners. Deep dives into LLMs, computer vision, and ethical AI.",
+      "date": "2025-02-20T09:00:00.000Z",
+      "location": "Boston, MA",
+      "price": 499.99,
+      "category": "[\"AI\",\"Machine Learning\",\"Research\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
+      "maxAttendees": 800,
+      "currentAttendees": 623,
+      "isFeatured": true,
+      "speakerIds": ["speaker-1", "speaker-11"]
+    },
+    {
+      "name": "Cloud Architecture Conference",
+      "description": "Master cloud-native architectures, microservices, and serverless computing. Hands-on workshops with AWS, Azure, and Google Cloud.",
+      "date": "2025-03-10T09:00:00.000Z",
+      "location": "Seattle, WA",
+      "price": 399.99,
+      "category": "[\"Cloud\",\"DevOps\",\"Architecture\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800",
+      "maxAttendees": 600,
+      "currentAttendees": 428,
+      "isFeatured": true,
+      "speakerIds": ["speaker-2", "speaker-9"]
+    },
+    {
+      "name": "Frontend Masters Workshop",
+      "description": "Advanced React, Next.js, and modern frontend development. Build performant, accessible web applications with industry experts.",
+      "date": "2025-04-15T09:00:00.000Z",
+      "location": "Austin, TX",
+      "price": 249.99,
+      "category": "[\"Frontend\",\"React\",\"JavaScript\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1593720213428-28a5b9e94613?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 245,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7", "speaker-10"]
+    },
+    {
+      "name": "Cybersecurity Expo 2025",
+      "description": "Comprehensive security conference covering threat detection, incident response, and zero-trust architectures. CEU credits available.",
+      "date": "2025-05-08T09:00:00.000Z",
+      "location": "Washington, DC",
+      "price": 599.99,
+      "category": "[\"Security\",\"Compliance\",\"Privacy\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800",
+      "maxAttendees": 1000,
+      "currentAttendees": 782,
+      "isFeatured": true,
+      "speakerIds": ["speaker-4"]
+    },
+    {
+      "name": "Data Engineering Summit",
+      "description": "Build robust data pipelines and modern data stacks. Topics include data warehousing, ETL, real-time streaming, and analytics.",
+      "date": "2025-06-12T09:00:00.000Z",
+      "location": "New York, NY",
+      "price": 449.99,
+      "category": "[\"Data\",\"Analytics\",\"Engineering\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "maxAttendees": 450,
+      "currentAttendees": 367,
+      "isFeatured": false,
+      "speakerIds": ["speaker-3", "speaker-11"]
+    },
+    {
+      "name": "Mobile Dev Conference",
+      "description": "Cross-platform mobile development with React Native, Flutter, and native iOS/Android. Performance optimization and app store strategies.",
+      "date": "2025-07-22T09:00:00.000Z",
+      "location": "Los Angeles, CA",
+      "price": 349.99,
+      "category": "[\"Mobile\",\"iOS\",\"Android\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 289,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7", "speaker-10"]
+    },
+    {
+      "name": "Startup Tech Stack Day",
+      "description": "Free community event for startup founders and early-stage engineers. Learn how to build MVPs fast and scale efficiently.",
+      "date": "2025-08-05T09:00:00.000Z",
+      "location": "Denver, CO",
+      "price": 0,
+      "category": "[\"Startups\",\"Community\",\"Entrepreneurship\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800",
+      "maxAttendees": 200,
+      "currentAttendees": 156,
+      "isFeatured": false,
+      "speakerIds": ["speaker-6", "speaker-5"]
+    },
+    {
+      "name": "Web3 & Blockchain Summit",
+      "description": "Decentralized applications, smart contracts, DeFi, and NFTs. Learn from pioneers building the future of the decentralized web.",
+      "date": "2025-09-18T09:00:00.000Z",
+      "location": "Miami, FL",
+      "price": 799.99,
+      "category": "[\"Blockchain\",\"Web3\",\"Cryptocurrency\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800",
+      "maxAttendees": 1200,
+      "currentAttendees": 945,
+      "isFeatured": true,
+      "speakerIds": ["speaker-12", "speaker-6"]
+    },
+    {
+      "name": "DevOps Days 2025",
+      "description": "CI/CD, containerization, Kubernetes orchestration, and infrastructure as code. Transform your deployment processes.",
+      "date": "2025-10-14T09:00:00.000Z",
+      "location": "Portland, OR",
+      "price": 299.99,
+      "category": "[\"DevOps\",\"CI/CD\",\"Infrastructure\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 267,
+      "isFeatured": false,
+      "speakerIds": ["speaker-9", "speaker-2"]
+    },
+    {
+      "name": "Quantum Computing Symposium",
+      "description": "Academic and industry insights into quantum algorithms, quantum cryptography, and practical quantum computing applications.",
+      "date": "2025-11-20T09:00:00.000Z",
+      "location": "Cambridge, MA",
+      "price": 899.99,
+      "category": "[\"Quantum\",\"Research\",\"Computer Science\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800",
+      "maxAttendees": 250,
+      "currentAttendees": 178,
+      "isFeatured": false,
+      "speakerIds": ["speaker-8", "speaker-1"]
+    },
+    {
+      "name": "Tech Leadership Forum",
+      "description": "For CTOs, VPs of Engineering, and tech directors. Strategic leadership, team building, and navigating organizational challenges.",
+      "date": "2024-12-20T09:00:00.000Z",
+      "location": "Chicago, IL",
+      "price": 999.99,
+      "category": "[\"Leadership\",\"Management\",\"Strategy\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800",
+      "maxAttendees": 150,
+      "currentAttendees": 134,
+      "isFeatured": true,
+      "speakerIds": ["speaker-6", "speaker-3", "speaker-10"]
+    },
+    {
+      "name": "PyData Conference 2024",
+      "description": "Python for data science, machine learning, and analytics. Pandas, NumPy, scikit-learn, and PyTorch workshops.",
+      "date": "2024-11-05T09:00:00.000Z",
+      "location": "San Diego, CA",
+      "price": 399.99,
+      "category": "[\"Python\",\"Data Science\",\"Machine Learning\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 423,
+      "isFeatured": false,
+      "speakerIds": ["speaker-11", "speaker-1"]
+    },
+    {
+      "name": "GraphQL Summit",
+      "description": "Modern API design with GraphQL. Federation, schema design, performance optimization, and best practices.",
+      "date": "2025-01-18T09:00:00.000Z",
+      "location": "San Francisco, CA",
+      "price": 349.99,
+      "category": "[\"API\",\"GraphQL\",\"Backend\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 267,
+      "isFeatured": false,
+      "speakerIds": ["speaker-2", "speaker-7"]
+    },
+    {
+      "name": "UX Design Conference",
+      "description": "User experience design, research methodologies, accessibility, and design systems. Workshops with Figma and Adobe XD.",
+      "date": "2025-02-14T09:00:00.000Z",
+      "location": "Nashville, TN",
+      "price": 299.99,
+      "category": "[\"Design\",\"UX\",\"UI\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 298,
+      "isFeatured": false,
+      "speakerIds": ["speaker-10", "speaker-5"]
+    },
+    {
+      "name": "Rust Nation",
+      "description": "Systems programming with Rust. Memory safety, concurrency, and building high-performance applications.",
+      "date": "2025-03-22T09:00:00.000Z",
+      "location": "Philadelphia, PA",
+      "price": 449.99,
+      "category": "[\"Rust\",\"Systems Programming\",\"Performance\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 342,
+      "isFeatured": false,
+      "speakerIds": ["speaker-2", "speaker-8"]
+    },
+    {
+      "name": "IoT & Edge Computing Summit",
+      "description": "Internet of Things, edge computing, and embedded systems. Real-time data processing and device management.",
+      "date": "2025-04-25T09:00:00.000Z",
+      "location": "Phoenix, AZ",
+      "price": 549.99,
+      "category": "[\"IoT\",\"Edge Computing\",\"Hardware\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
+      "maxAttendees": 450,
+      "currentAttendees": 389,
+      "isFeatured": true,
+      "speakerIds": ["speaker-3", "speaker-9"]
+    },
+    {
+      "name": "Game Developers Conference",
+      "description": "Game development, Unity, Unreal Engine, and game design principles. Networking for indie and AAA developers.",
+      "date": "2025-05-20T09:00:00.000Z",
+      "location": "Los Angeles, CA",
+      "price": 599.99,
+      "category": "[\"Gaming\",\"Game Dev\",\"Graphics\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800",
+      "maxAttendees": 1500,
+      "currentAttendees": 1234,
+      "isFeatured": true,
+      "speakerIds": ["speaker-7", "speaker-8"]
+    },
+    {
+      "name": "API Security Workshop",
+      "description": "Secure API development, OAuth, JWT, rate limiting, and threat mitigation strategies.",
+      "date": "2025-06-08T09:00:00.000Z",
+      "location": "Dallas, TX",
+      "price": 399.99,
+      "category": "[\"Security\",\"API\",\"Authentication\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800",
+      "maxAttendees": 250,
+      "currentAttendees": 198,
+      "isFeatured": false,
+      "speakerIds": ["speaker-4", "speaker-2"]
+    },
+    {
+      "name": "MLOps Conference",
+      "description": "Machine learning operations, model deployment, monitoring, and lifecycle management. Scaling ML in production.",
+      "date": "2025-07-10T09:00:00.000Z",
+      "location": "Seattle, WA",
+      "price": 499.99,
+      "category": "[\"MLOps\",\"Machine Learning\",\"DevOps\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800",
+      "maxAttendees": 600,
+      "currentAttendees": 512,
+      "isFeatured": true,
+      "speakerIds": ["speaker-1", "speaker-9", "speaker-11"]
+    },
+    {
+      "name": "Serverless Days",
+      "description": "Serverless architectures with AWS Lambda, Azure Functions, and Google Cloud Functions. Event-driven design patterns.",
+      "date": "2025-08-15T09:00:00.000Z",
+      "location": "Austin, TX",
+      "price": 299.99,
+      "category": "[\"Serverless\",\"Cloud\",\"Architecture\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 356,
+      "isFeatured": false,
+      "speakerIds": ["speaker-2", "speaker-9"]
+    },
+    {
+      "name": "TypeScript Summit",
+      "description": "Advanced TypeScript patterns, type safety, generics, and building type-safe applications at scale.",
+      "date": "2025-09-05T09:00:00.000Z",
+      "location": "New York, NY",
+      "price": 349.99,
+      "category": "[\"TypeScript\",\"JavaScript\",\"Frontend\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 312,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7", "speaker-10"]
+    },
+    {
+      "name": "Database Design Workshop",
+      "description": "Relational and NoSQL databases, schema design, indexing strategies, and query optimization.",
+      "date": "2025-10-02T09:00:00.000Z",
+      "location": "Minneapolis, MN",
+      "price": 399.99,
+      "category": "[\"Database\",\"SQL\",\"NoSQL\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 267,
+      "isFeatured": false,
+      "speakerIds": ["speaker-3", "speaker-11"]
+    },
+    {
+      "name": "React Native Europe",
+      "description": "Building cross-platform mobile apps with React Native. Performance, navigation, and native module integration.",
+      "date": "2025-11-12T09:00:00.000Z",
+      "location": "Atlanta, GA",
+      "price": 449.99,
+      "category": "[\"React Native\",\"Mobile\",\"Cross-platform\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 445,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7"]
+    },
+    {
+      "name": "Infrastructure as Code Summit",
+      "description": "Terraform, Pulumi, CloudFormation, and Ansible. Automating infrastructure provisioning and management.",
+      "date": "2024-12-08T09:00:00.000Z",
+      "location": "Boston, MA",
+      "price": 499.99,
+      "category": "[\"IaC\",\"DevOps\",\"Cloud\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 378,
+      "isFeatured": false,
+      "speakerIds": ["speaker-9", "speaker-2"]
+    },
+    {
+      "name": "Computer Vision Workshop",
+      "description": "Image processing, object detection, and computer vision with OpenCV and deep learning frameworks.",
+      "date": "2025-01-25T09:00:00.000Z",
+      "location": "San Jose, CA",
+      "price": 549.99,
+      "category": "[\"Computer Vision\",\"AI\",\"Deep Learning\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 312,
+      "isFeatured": false,
+      "speakerIds": ["speaker-1", "speaker-11"]
+    },
+    {
+      "name": "Microservices Architecture Conference",
+      "description": "Building and scaling microservices. Service mesh, API gateways, and distributed tracing.",
+      "date": "2025-02-28T09:00:00.000Z",
+      "location": "Chicago, IL",
+      "price": 449.99,
+      "category": "[\"Microservices\",\"Architecture\",\"Backend\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800",
+      "maxAttendees": 600,
+      "currentAttendees": 534,
+      "isFeatured": true,
+      "speakerIds": ["speaker-2", "speaker-3"]
+    },
+    {
+      "name": "Natural Language Processing Summit",
+      "description": "NLP, transformers, BERT, GPT models, and building conversational AI applications.",
+      "date": "2025-03-18T09:00:00.000Z",
+      "location": "San Francisco, CA",
+      "price": 599.99,
+      "category": "[\"NLP\",\"AI\",\"Machine Learning\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 467,
+      "isFeatured": true,
+      "speakerIds": ["speaker-1", "speaker-11"]
+    },
+    {
+      "name": "Product Management Conference",
+      "description": "Product strategy, roadmap planning, stakeholder management, and data-driven decision making.",
+      "date": "2025-04-10T09:00:00.000Z",
+      "location": "San Diego, CA",
+      "price": 699.99,
+      "category": "[\"Product Management\",\"Strategy\",\"Leadership\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 378,
+      "isFeatured": false,
+      "speakerIds": ["speaker-6", "speaker-10"]
+    },
+    {
+      "name": "Vue.js Amsterdam",
+      "description": "Vue 3 composition API, Nuxt 3, state management with Pinia, and building modern web applications.",
+      "date": "2025-05-15T09:00:00.000Z",
+      "location": "Denver, CO",
+      "price": 349.99,
+      "category": "[\"Vue.js\",\"Frontend\",\"JavaScript\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 256,
+      "isFeatured": false,
+      "speakerIds": ["speaker-7"]
+    },
+    {
+      "name": "Accessibility Workshop",
+      "description": "Web accessibility, WCAG guidelines, screen readers, and building inclusive digital experiences.",
+      "date": "2025-06-20T09:00:00.000Z",
+      "location": "Portland, OR",
+      "price": 249.99,
+      "category": "[\"Accessibility\",\"UX\",\"Frontend\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800",
+      "maxAttendees": 200,
+      "currentAttendees": 178,
+      "isFeatured": false,
+      "speakerIds": ["speaker-5", "speaker-10"]
+    },
+    {
+      "name": "Testing & QA Summit",
+      "description": "Test automation, CI/CD integration, unit testing, E2E testing with Cypress and Playwright.",
+      "date": "2025-07-18T09:00:00.000Z",
+      "location": "Raleigh, NC",
+      "price": 399.99,
+      "category": "[\"Testing\",\"QA\",\"Automation\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 301,
+      "isFeatured": false,
+      "speakerIds": ["speaker-9", "speaker-7"]
+    },
+    {
+      "name": "FinTech Innovation Forum",
+      "description": "Financial technology, payment systems, blockchain in finance, and regulatory compliance.",
+      "date": "2025-08-22T09:00:00.000Z",
+      "location": "New York, NY",
+      "price": 799.99,
+      "category": "[\"FinTech\",\"Finance\",\"Blockchain\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800",
+      "maxAttendees": 800,
+      "currentAttendees": 712,
+      "isFeatured": true,
+      "speakerIds": ["speaker-12", "speaker-4"]
+    },
+    {
+      "name": "ElixirConf",
+      "description": "Functional programming with Elixir and Phoenix. Building scalable, fault-tolerant applications.",
+      "date": "2025-09-25T09:00:00.000Z",
+      "location": "Austin, TX",
+      "price": 449.99,
+      "category": "[\"Elixir\",\"Functional Programming\",\"Backend\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 267,
+      "isFeatured": false,
+      "speakerIds": ["speaker-2"]
+    },
+    {
+      "name": "Data Privacy Conference",
+      "description": "GDPR, CCPA compliance, data governance, and privacy-by-design principles.",
+      "date": "2025-10-18T09:00:00.000Z",
+      "location": "Washington, DC",
+      "price": 549.99,
+      "category": "[\"Privacy\",\"Compliance\",\"Security\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 356,
+      "isFeatured": false,
+      "speakerIds": ["speaker-4"]
+    },
+    {
+      "name": "AR/VR Development Summit",
+      "description": "Augmented and virtual reality development. Unity, Unreal, WebXR, and spatial computing.",
+      "date": "2025-11-08T09:00:00.000Z",
+      "location": "Los Angeles, CA",
+      "price": 699.99,
+      "category": "[\"AR\",\"VR\",\"3D\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 445,
+      "isFeatured": true,
+      "speakerIds": ["speaker-8", "speaker-7"]
+    },
+    {
+      "name": "SaaS Growth Conference",
+      "description": "Building and scaling SaaS businesses. Metrics, customer acquisition, retention strategies.",
+      "date": "2024-12-12T09:00:00.000Z",
+      "location": "Seattle, WA",
+      "price": 799.99,
+      "category": "[\"SaaS\",\"Business\",\"Growth\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      "maxAttendees": 600,
+      "currentAttendees": 534,
+      "isFeatured": true,
+      "speakerIds": ["speaker-6", "speaker-10"]
+    },
+    {
+      "name": "Go Conference",
+      "description": "Go programming, concurrency patterns, microservices, and building high-performance backends.",
+      "date": "2025-01-30T09:00:00.000Z",
+      "location": "Denver, CO",
+      "price": 399.99,
+      "category": "[\"Go\",\"Backend\",\"Systems Programming\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 367,
+      "isFeatured": false,
+      "speakerIds": ["speaker-2", "speaker-9"]
+    },
+    {
+      "name": "API Design Best Practices",
+      "description": "RESTful API design, versioning strategies, documentation with OpenAPI, and API testing.",
+      "date": "2025-03-05T09:00:00.000Z",
+      "location": "Miami, FL",
+      "price": 349.99,
+      "category": "[\"API\",\"Backend\",\"Design\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800",
+      "maxAttendees": 300,
+      "currentAttendees": 278,
+      "isFeatured": false,
+      "speakerIds": ["speaker-2", "speaker-3"]
+    },
+    {
+      "name": "Tech Writing Workshop",
+      "description": "Technical documentation, API references, developer guides, and content strategy for engineers.",
+      "date": "2025-04-18T09:00:00.000Z",
+      "location": "Portland, OR",
+      "price": 199.99,
+      "category": "[\"Technical Writing\",\"Documentation\",\"Communication\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",
+      "maxAttendees": 150,
+      "currentAttendees": 134,
+      "isFeatured": false,
+      "speakerIds": ["speaker-5"]
+    },
+    {
+      "name": "Observability Conference",
+      "description": "Monitoring, logging, tracing, and metrics. Prometheus, Grafana, and observability best practices.",
+      "date": "2025-05-28T09:00:00.000Z",
+      "location": "San Francisco, CA",
+      "price": 449.99,
+      "category": "[\"Observability\",\"Monitoring\",\"DevOps\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "maxAttendees": 450,
+      "currentAttendees": 401,
+      "isFeatured": false,
+      "speakerIds": ["speaker-9", "speaker-3"]
+    },
+    {
+      "name": "Remote Work Tech Summit",
+      "description": "Tools and practices for distributed teams. Communication, collaboration, and async work patterns.",
+      "date": "2025-06-25T09:00:00.000Z",
+      "location": "Austin, TX",
+      "price": 299.99,
+      "category": "[\"Remote Work\",\"Productivity\",\"Culture\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 312,
+      "isFeatured": false,
+      "speakerIds": ["speaker-5", "speaker-6"]
+    },
+    {
+      "name": "Streaming Data Conference",
+      "description": "Apache Kafka, real-time data processing, stream processing with Flink and Spark Streaming.",
+      "date": "2025-07-30T09:00:00.000Z",
+      "location": "Chicago, IL",
+      "price": 499.99,
+      "category": "[\"Data\",\"Streaming\",\"Real-time\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 456,
+      "isFeatured": false,
+      "speakerIds": ["speaker-3", "speaker-11"]
+    },
+    {
+      "name": "Android Development Summit",
+      "description": "Kotlin, Jetpack Compose, Android architecture components, and modern Android development.",
+      "date": "2025-08-28T09:00:00.000Z",
+      "location": "Mountain View, CA",
+      "price": 449.99,
+      "category": "[\"Android\",\"Mobile\",\"Kotlin\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=800",
+      "maxAttendees": 600,
+      "currentAttendees": 534,
+      "isFeatured": true,
+      "speakerIds": ["speaker-7", "speaker-10"]
+    },
+    {
+      "name": "Low-Code/No-Code Summit",
+      "description": "Building applications with low-code platforms. Citizen developers and rapid application development.",
+      "date": "2025-09-10T09:00:00.000Z",
+      "location": "Dallas, TX",
+      "price": 349.99,
+      "category": "[\"Low-Code\",\"No-Code\",\"Rapid Development\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 356,
+      "isFeatured": false,
+      "speakerIds": ["speaker-10", "speaker-5"]
+    },
+    {
+      "name": "Ethical AI Conference",
+      "description": "AI ethics, bias detection, fairness in machine learning, and responsible AI development.",
+      "date": "2025-10-22T09:00:00.000Z",
+      "location": "Boston, MA",
+      "price": 499.99,
+      "category": "[\"AI Ethics\",\"Machine Learning\",\"Responsibility\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
+      "maxAttendees": 350,
+      "currentAttendees": 312,
+      "isFeatured": false,
+      "speakerIds": ["speaker-1", "speaker-4"]
+    },
+    {
+      "name": "Software Architecture Summit",
+      "description": "Design patterns, architectural styles, domain-driven design, and building maintainable systems.",
+      "date": "2025-11-15T09:00:00.000Z",
+      "location": "Seattle, WA",
+      "price": 599.99,
+      "category": "[\"Architecture\",\"Design Patterns\",\"Software Engineering\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 467,
+      "isFeatured": true,
+      "speakerIds": ["speaker-2", "speaker-3", "speaker-6"]
+    },
+    {
+      "name": "Edge AI Conference",
+      "description": "Running AI models on edge devices. TensorFlow Lite, optimization techniques, and IoT integration.",
+      "date": "2024-12-18T09:00:00.000Z",
+      "location": "San Jose, CA",
+      "price": 549.99,
+      "category": "[\"Edge AI\",\"IoT\",\"Machine Learning\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",
+      "maxAttendees": 400,
+      "currentAttendees": 378,
+      "isFeatured": false,
+      "speakerIds": ["speaker-1", "speaker-3"]
+    },
+    {
+      "name": "Open Source Summit",
+      "description": "Contributing to open source, maintaining projects, licensing, and building communities.",
+      "date": "2025-02-08T09:00:00.000Z",
+      "location": "Portland, OR",
+      "price": 0,
+      "category": "[\"Open Source\",\"Community\",\"Collaboration\"]",
+      "imageUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800",
+      "maxAttendees": 500,
+      "currentAttendees": 467,
+      "isFeatured": false,
+      "speakerIds": ["speaker-5", "speaker-7"]
+    }
+  ],
   "users": [
     {
       "id": "user-1",
-      "name": "Test User",
-      "email": "test@example.com",
-      "emailVerified": "2024-01-01T00:00:00.000Z"
+      "name": "Esme Weatherwax",
+      "email": "granny@lancre.gov",
+      "emailVerified": "2024-01-15T10:00:00.000Z",
+      "image": "https://preview.redd.it/granny-weatherwax-says-v0-g71jls4q9eee1.jpeg?auto=webp&s=4a7289eba4575a19286eb21678e822d112802280"
+    },
+    {
+      "id": "user-2",
+      "name": "Orso dan Luther",
+      "email": "king@theunion.gov",
+      "emailVerified": "2024-02-20T10:00:00.000Z",
+      "image": "https://static.wikia.nocookie.net/firstlaw/images/8/8c/Orso_mmarsloud.png/revision/latest?cb=20230316005611"
+    },
+    {
+      "id": "user-3",
+      "name": "Sam Vimes",
+      "email": "svimes@ankh-morpork.gov",
+      "emailVerified": "2024-03-10T10:00:00.000Z",
+      "image": "https://i0.wp.com/terrypratchett.com/management/wp-content/uploads/2021/05/vimes.jpg?resize=1000%2C1000&ssl=1"
+    },
+    {
+      "id": "user-4",
+      "name": "San dan Glokta",
+      "email": "sdglokta@inquisition.gov",
+      "emailVerified": null,
+      "image": "https://static.wikia.nocookie.net/inconsistently-heinous/images/3/37/Glokta.jpg/revision/latest?cb=20211231100613"
+    },
+    {
+      "id": "user-5",
+      "name": "Gytha Ogg",
+      "email": "gytha.ogg@lancre.gov",
+      "emailVerified": "2024-04-05T10:00:00.000Z",
+      "image": "https://blenderartists.org/uploads/default/original/4X/f/6/d/f6d9368e7c45e96d6b229244ded71df537d9f772.jpeg"
     }
   ],
-  "speakers": [
-    { "id": "speaker-1", "name": "Sarah Chen", "title": "CTO", "company": "TechCorp", "bio": "Experienced professional in JavaScript with 10+ years of industry experience." },
-    { "id": "speaker-2", "name": "Marcus Johnson", "title": "Lead Engineer", "company": "CloudSystems", "bio": "Experienced professional in React with 10+ years of industry experience." },
-    { "id": "speaker-3", "name": "Elena Rodriguez", "title": "Principal Architect", "company": "DataFlow Inc", "bio": "Experienced professional in Node.js with 10+ years of industry experience." },
-    { "id": "speaker-4", "name": "David Kim", "title": "VP Engineering", "company": "AI Solutions", "bio": "Experienced professional in Python with 10+ years of industry experience." },
-    { "id": "speaker-5", "name": "Priya Patel", "title": "CTO", "company": "DevOps Pro", "bio": "Experienced professional in AI with 10+ years of industry experience." },
-    { "id": "speaker-6", "name": "James Wilson", "title": "Lead Engineer", "company": "Security First", "bio": "Experienced professional in Machine Learning with 10+ years of industry experience." },
-    { "id": "speaker-7", "name": "Aisha Mohammed", "title": "Principal Architect", "company": "Mobile Innovations", "bio": "Experienced professional in DevOps with 10+ years of industry experience." },
-    { "id": "speaker-8", "name": "Carlos Martinez", "title": "VP Engineering", "company": "Blockchain Labs", "bio": "Experienced professional in Cloud with 10+ years of industry experience." },
-    { "id": "speaker-9", "name": "Yuki Tanaka", "title": "CTO", "company": "IoT Systems", "bio": "Experienced professional in Blockchain with 10+ years of industry experience." },
-    { "id": "speaker-10", "name": "Sophie Anderson", "title": "Lead Engineer", "company": "Quantum Tech", "bio": "Experienced professional in Cybersecurity with 10+ years of industry experience." },
-    { "id": "speaker-11", "name": "Ahmed Hassan", "title": "Principal Architect", "company": "AR/VR Studios", "bio": "Experienced professional in Data Science with 10+ years of industry experience." },
-    { "id": "speaker-12", "name": "Lisa Zhang", "title": "VP Engineering", "company": "Kubernetes Co", "bio": "Experienced professional in Mobile with 10+ years of industry experience." },
-    { "id": "speaker-13", "name": "Robert Taylor", "title": "CTO", "company": "GraphQL Systems", "bio": "Experienced professional in Web3 with 10+ years of industry experience." },
-    { "id": "speaker-14", "name": "Maria Garcia", "title": "Lead Engineer", "company": "Serverless Inc", "bio": "Experienced professional in IoT with 10+ years of industry experience." },
-    { "id": "speaker-15", "name": "Kenji Yamamoto", "title": "Principal Architect", "company": "Microservices Hub", "bio": "Experienced professional in Quantum Computing with 10+ years of industry experience." },
-    { "id": "speaker-16", "name": "Emma Brown", "title": "VP Engineering", "company": "Edge Computing", "bio": "Experienced professional in AR/VR with 10+ years of industry experience." },
-    { "id": "speaker-17", "name": "Omar Ali", "title": "CTO", "company": "TypeScript Pro", "bio": "Experienced professional in Kubernetes with 10+ years of industry experience." },
-    { "id": "speaker-18", "name": "Nina Petrov", "title": "Lead Engineer", "company": "Go Lang Systems", "bio": "Experienced professional in GraphQL with 10+ years of industry experience." },
-    { "id": "speaker-19", "name": "Lucas Silva", "title": "Principal Architect", "company": "Rust Foundation", "bio": "Experienced professional in Serverless with 10+ years of industry experience." },
-    { "id": "speaker-20", "name": "Fatima Khan", "title": "VP Engineering", "company": "Flutter Dev", "bio": "Experienced professional in Microservices with 10+ years of industry experience." }
-  ],
-  "conferences": [
-    { "name": "JavaScript Summit 2025", "description": "Join industry leaders and innovators for cutting-edge insights and networking opportunities.", "location": "San Francisco, CA", "price": 299, "category": ["Web Development", "Frontend Development", "Backend Development"], "maxAttendees": 500, "currentAttendees": 342, "isFeatured": true, "speakerIds": ["speaker-1", "speaker-2"] },
-    { "name": "React Conference 2025", "description": "Discover the latest trends, tools, and best practices from expert speakers.", "location": "New York, NY", "price": 399, "category": ["Web Development", "Frontend Development", "UI/UX Design"], "maxAttendees": 1000, "currentAttendees": 756, "isFeatured": false, "speakerIds": ["speaker-2", "speaker-3"] },
-    { "name": "Node.js Expo 2025", "description": "Connect with peers, learn from the best, and advance your career.", "location": "Austin, TX", "price": 199, "category": ["Backend Development", "Web Development", "Cloud Computing"], "maxAttendees": 300, "currentAttendees": 189, "isFeatured": false, "speakerIds": ["speaker-3"] },
-    { "name": "Python Forum 2025", "description": "Explore emerging technologies and their real-world applications.", "location": "Seattle, WA", "price": 149, "category": ["Data Science", "Machine Learning", "Artificial Intelligence"], "maxAttendees": 500, "currentAttendees": 423, "isFeatured": true, "speakerIds": ["speaker-4", "speaker-5"] },
-    { "name": "AI Symposium 2025", "description": "Deep dive into advanced topics with hands-on workshops and sessions.", "location": "Boston, MA", "price": 599, "category": ["Artificial Intelligence", "Machine Learning", "Data Science"], "maxAttendees": 1500, "currentAttendees": 1245, "isFeatured": true, "speakerIds": ["speaker-5", "speaker-6"] },
-    { "name": "Machine Learning Workshop 2025", "description": "Network with professionals and gain actionable insights for your projects.", "location": "Chicago, IL", "price": 499, "category": ["Machine Learning", "Data Science", "Artificial Intelligence"], "maxAttendees": 200, "currentAttendees": 156, "isFeatured": false, "speakerIds": ["speaker-6"] },
-    { "name": "DevOps Meetup 2025", "description": "Learn from case studies, live demos, and interactive discussions.", "location": "Los Angeles, CA", "price": 99, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-7", "speaker-8"] },
-    { "name": "Cloud Congress 2025", "description": "Transform your skills with expert-led sessions and practical workshops.", "location": "Denver, CO", "price": 399, "category": ["Cloud Computing", "DevOps", "Backend Development"], "maxAttendees": 1000, "currentAttendees": 678, "isFeatured": false, "speakerIds": ["speaker-8"] },
-    { "name": "Blockchain Convention 2025", "description": "Stay ahead of the curve with the latest industry developments.", "location": "Portland, OR", "price": 799, "category": ["Blockchain", "Web3", "Cybersecurity"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": true, "speakerIds": ["speaker-9", "speaker-10"] },
-    { "name": "Cybersecurity Festival 2025", "description": "Collaborate, learn, and innovate with the tech community.", "location": "Miami, FL", "price": 599, "category": ["Cybersecurity", "Cloud Computing", "DevOps"], "maxAttendees": 1000, "currentAttendees": 823, "isFeatured": false, "speakerIds": ["speaker-10"] },
-    { "name": "Data Science Summit 2025", "description": "Join industry leaders and innovators for cutting-edge insights and networking opportunities.", "location": "Atlanta, GA", "price": 449, "category": ["Data Science", "Machine Learning", "Artificial Intelligence"], "maxAttendees": 500, "currentAttendees": 367, "isFeatured": false, "speakerIds": ["speaker-11", "speaker-12"] },
-    { "name": "Mobile Conference 2025", "description": "Discover the latest trends, tools, and best practices from expert speakers.", "location": "Las Vegas, NV", "price": 299, "category": ["Mobile Development", "UI/UX Design", "Frontend Development"], "maxAttendees": 1500, "currentAttendees": 1134, "isFeatured": true, "speakerIds": ["speaker-12"] },
-    { "name": "Web3 Expo 2025", "description": "Connect with peers, learn from the best, and advance your career.", "location": "London, UK", "price": 699, "category": ["Blockchain", "Web3", "Frontend Development"], "maxAttendees": 2000, "currentAttendees": 1567, "isFeatured": false, "speakerIds": ["speaker-13", "speaker-14"] },
-    { "name": "IoT Forum 2025", "description": "Explore emerging technologies and their real-world applications.", "location": "Berlin, Germany", "price": 349, "category": ["IoT", "Cloud Computing", "DevOps"], "maxAttendees": 300, "currentAttendees": 198, "isFeatured": false, "speakerIds": ["speaker-14"] },
-    { "name": "Quantum Computing Symposium 2025", "description": "Deep dive into advanced topics with hands-on workshops and sessions.", "location": "Amsterdam, Netherlands", "price": 999, "category": ["Quantum Computing", "Artificial Intelligence", "Data Science"], "maxAttendees": 200, "currentAttendees": 145, "isFeatured": true, "speakerIds": ["speaker-15", "speaker-16"] },
-    { "name": "AR/VR Workshop 2025", "description": "Network with professionals and gain actionable insights for your projects.", "location": "Paris, France", "price": 549, "category": ["AR/VR", "Game Development", "UI/UX Design"], "maxAttendees": 500, "currentAttendees": 389, "isFeatured": false, "speakerIds": ["speaker-16"] },
-    { "name": "Kubernetes Meetup 2025", "description": "Learn from case studies, live demos, and interactive discussions.", "location": "Tokyo, Japan", "price": 199, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-17", "speaker-18"] },
-    { "name": "GraphQL Congress 2025", "description": "Transform your skills with expert-led sessions and practical workshops.", "location": "Singapore", "price": 399, "category": ["Web Development", "Backend Development", "Frontend Development"], "maxAttendees": 1000, "currentAttendees": 712, "isFeatured": false, "speakerIds": ["speaker-18"] },
-    { "name": "Serverless Convention 2025", "description": "Stay ahead of the curve with the latest industry developments.", "location": "Toronto, Canada", "price": 449, "category": ["Cloud Computing", "Backend Development", "DevOps"], "maxAttendees": 500, "currentAttendees": 378, "isFeatured": false, "speakerIds": ["speaker-19", "speaker-20"] },
-    { "name": "Microservices Festival 2025", "description": "Collaborate, learn, and innovate with the tech community.", "location": "Sydney, Australia", "price": 499, "category": ["Backend Development", "Cloud Computing", "DevOps"], "maxAttendees": 1000, "currentAttendees": 823, "isFeatured": true, "speakerIds": ["speaker-20"] },
-    { "name": "TypeScript Summit 2025", "description": "Join industry leaders and innovators for cutting-edge insights and networking opportunities.", "location": "San Francisco, CA", "price": 299, "category": ["Web Development", "Frontend Development", "Backend Development"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": false, "speakerIds": ["speaker-1", "speaker-17"] },
-    { "name": "Go Conference 2025", "description": "Discover the latest trends, tools, and best practices from expert speakers.", "location": "New York, NY", "price": 349, "category": ["Backend Development", "Cloud Computing", "DevOps"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-2", "speaker-18"] },
-    { "name": "Rust Expo 2025", "description": "Connect with peers, learn from the best, and advance your career.", "location": "Austin, TX", "price": 399, "category": ["Backend Development", "Cloud Computing", "Cybersecurity"], "maxAttendees": 200, "currentAttendees": 156, "isFeatured": false, "speakerIds": ["speaker-3", "speaker-19"] },
-    { "name": "Flutter Forum 2025", "description": "Explore emerging technologies and their real-world applications.", "location": "Seattle, WA", "price": 249, "category": ["Mobile Development", "Frontend Development", "UI/UX Design"], "maxAttendees": 500, "currentAttendees": 389, "isFeatured": false, "speakerIds": ["speaker-4", "speaker-20"] },
-    { "name": "Swift Symposium 2025", "description": "Deep dive into advanced topics with hands-on workshops and sessions.", "location": "Boston, MA", "price": 299, "category": ["Mobile Development", "Frontend Development", "UI/UX Design"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-5", "speaker-1"] },
-    { "name": "Kotlin Workshop 2025", "description": "Network with professionals and gain actionable insights for your projects.", "location": "Chicago, IL", "price": 199, "category": ["Mobile Development", "Backend Development", "Frontend Development"], "maxAttendees": 200, "currentAttendees": 145, "isFeatured": false, "speakerIds": ["speaker-6", "speaker-2"] },
-    { "name": "Full Stack Meetup 2025", "description": "Learn from case studies, live demos, and interactive discussions.", "location": "Los Angeles, CA", "price": 0, "category": ["Full Stack", "Web Development", "Backend Development"], "maxAttendees": 1000, "currentAttendees": 756, "isFeatured": false, "speakerIds": ["speaker-7", "speaker-3"] },
-    { "name": "UI/UX Congress 2025", "description": "Transform your skills with expert-led sessions and practical workshops.", "location": "Denver, CO", "price": 449, "category": ["UI/UX Design", "Frontend Development", "Web Development"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": true, "speakerIds": ["speaker-8", "speaker-4"] },
-    { "name": "Game Development Convention 2025", "description": "Stay ahead of the curve with the latest industry developments.", "location": "Portland, OR", "price": 599, "category": ["Game Development", "AR/VR", "UI/UX Design"], "maxAttendees": 1500, "currentAttendees": 1245, "isFeatured": false, "speakerIds": ["speaker-9", "speaker-5"] },
-    { "name": "Edge Computing Festival 2025", "description": "Collaborate, learn, and innovate with the tech community.", "location": "Miami, FL", "price": 549, "category": ["Cloud Computing", "IoT", "DevOps"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-10", "speaker-6"] },
-    { "name": "Progressive Web Apps Summit 2025", "description": "Join industry leaders and innovators for cutting-edge insights and networking opportunities.", "location": "Atlanta, GA", "price": 299, "category": ["Web Development", "Frontend Development", "Mobile Development"], "maxAttendees": 500, "currentAttendees": 389, "isFeatured": false, "speakerIds": ["speaker-11", "speaker-7"] },
-    { "name": "API Design Conference 2025", "description": "Discover the latest trends, tools, and best practices from expert speakers.", "location": "Las Vegas, NV", "price": 349, "category": ["Backend Development", "Web Development", "Cloud Computing"], "maxAttendees": 1000, "currentAttendees": 823, "isFeatured": false, "speakerIds": ["speaker-12", "speaker-8"] },
-    { "name": "Container Orchestration Expo 2025", "description": "Connect with peers, learn from the best, and advance your career.", "location": "London, UK", "price": 499, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": false, "speakerIds": ["speaker-13", "speaker-9"] },
-    { "name": "Distributed Systems Forum 2025", "description": "Explore emerging technologies and their real-world applications.", "location": "Berlin, Germany", "price": 599, "category": ["Backend Development", "Cloud Computing", "DevOps"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": true, "speakerIds": ["speaker-14", "speaker-10"] },
-    { "name": "Observability Symposium 2025", "description": "Deep dive into advanced topics with hands-on workshops and sessions.", "location": "Amsterdam, Netherlands", "price": 449, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 200, "currentAttendees": 156, "isFeatured": false, "speakerIds": ["speaker-15", "speaker-11"] },
-    { "name": "Infrastructure as Code Workshop 2025", "description": "Network with professionals and gain actionable insights for your projects.", "location": "Paris, France", "price": 399, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 500, "currentAttendees": 389, "isFeatured": false, "speakerIds": ["speaker-16", "speaker-12"] },
-    { "name": "Site Reliability Engineering Meetup 2025", "description": "Learn from case studies, live demos, and interactive discussions.", "location": "Tokyo, Japan", "price": 349, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-17", "speaker-13"] },
-    { "name": "Platform Engineering Congress 2025", "description": "Transform your skills with expert-led sessions and practical workshops.", "location": "Singapore", "price": 549, "category": ["DevOps", "Cloud Computing", "Backend Development"], "maxAttendees": 1000, "currentAttendees": 756, "isFeatured": false, "speakerIds": ["speaker-18", "speaker-14"] },
-    { "name": "Developer Experience Convention 2025", "description": "Stay ahead of the curve with the latest industry developments.", "location": "Toronto, Canada", "price": 299, "category": ["DevOps", "Web Development", "Full Stack"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": false, "speakerIds": ["speaker-19", "speaker-15"] },
-    { "name": "Low Code Festival 2025", "description": "Collaborate, learn, and innovate with the tech community.", "location": "Sydney, Australia", "price": 199, "category": ["Web Development", "Frontend Development", "Backend Development"], "maxAttendees": 1500, "currentAttendees": 1134, "isFeatured": false, "speakerIds": ["speaker-20", "speaker-16"] },
-    { "name": "Headless CMS Summit 2025", "description": "Join industry leaders and innovators for cutting-edge insights and networking opportunities.", "location": "San Francisco, CA", "price": 349, "category": ["Web Development", "Backend Development", "Frontend Development"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-1", "speaker-17"] },
-    { "name": "JAMstack Conference 2025", "description": "Discover the latest trends, tools, and best practices from expert speakers.", "location": "New York, NY", "price": 299, "category": ["Web Development", "Frontend Development", "Backend Development"], "maxAttendees": 500, "currentAttendees": 389, "isFeatured": true, "speakerIds": ["speaker-2", "speaker-18"] },
-    { "name": "WebAssembly Expo 2025", "description": "Connect with peers, learn from the best, and advance your career.", "location": "Austin, TX", "price": 449, "category": ["Web Development", "Frontend Development", "Backend Development"], "maxAttendees": 200, "currentAttendees": 156, "isFeatured": false, "speakerIds": ["speaker-3", "speaker-19"] },
-    { "name": "Performance Optimization Forum 2025", "description": "Explore emerging technologies and their real-world applications.", "location": "Seattle, WA", "price": 399, "category": ["Web Development", "Frontend Development", "Backend Development"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": false, "speakerIds": ["speaker-4", "speaker-20"] },
-    { "name": "Accessibility Symposium 2025", "description": "Deep dive into advanced topics with hands-on workshops and sessions.", "location": "Boston, MA", "price": 249, "category": ["Web Development", "UI/UX Design", "Frontend Development"], "maxAttendees": 300, "currentAttendees": 234, "isFeatured": false, "speakerIds": ["speaker-5", "speaker-1"] },
-    { "name": "Testing Automation Workshop 2025", "description": "Network with professionals and gain actionable insights for your projects.", "location": "Chicago, IL", "price": 349, "category": ["DevOps", "Web Development", "Backend Development"], "maxAttendees": 1000, "currentAttendees": 823, "isFeatured": false, "speakerIds": ["speaker-6", "speaker-2"] },
-    { "name": "Code Quality Meetup 2025", "description": "Learn from case studies, live demos, and interactive discussions.", "location": "Los Angeles, CA", "price": 0, "category": ["Web Development", "Backend Development", "DevOps"], "maxAttendees": 500, "currentAttendees": 412, "isFeatured": false, "speakerIds": ["speaker-7", "speaker-3"] },
-    { "name": "Open Source Congress 2025", "description": "Transform your skills with expert-led sessions and practical workshops.", "location": "Denver, CO", "price": 99, "category": ["Web Development", "Backend Development", "DevOps"], "maxAttendees": 2000, "currentAttendees": 1567, "isFeatured": true, "speakerIds": ["speaker-8", "speaker-4"] },
-    { "name": "Tech Leadership Convention 2025", "description": "Stay ahead of the curve with the latest industry developments.", "location": "Portland, OR", "price": 799, "category": ["Full Stack", "DevOps", "Cloud Computing"], "maxAttendees": 500, "currentAttendees": 389, "isFeatured": false, "speakerIds": ["speaker-9", "speaker-5"] },
-    { "name": "Startup Tech Festival 2025", "description": "Collaborate, learn, and innovate with the tech community.", "location": "Miami, FL", "price": 149, "category": ["Full Stack", "Web Development", "Mobile Development"], "maxAttendees": 1000, "currentAttendees": 756, "isFeatured": false, "speakerIds": ["speaker-10", "speaker-6"] }
-  ],
   "registrations": [
-    { "userId": "user-1", "conferenceId": 0 },
-    { "userId": "user-1", "conferenceId": 4 },
-    { "userId": "user-1", "conferenceId": 8 },
-    { "userId": "user-1", "conferenceId": 15 },
-    { "userId": "user-1", "conferenceId": 22 },
-    { "userId": "user-1", "conferenceId": 33 },
-    { "userId": "user-1", "conferenceId": 41 }
+    {
+      "userId": "user-1",
+      "conferenceId": 0,
+      "registeredAt": "2024-10-01T14:30:00.000Z"
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 1,
+      "registeredAt": "2024-10-05T09:15:00.000Z"
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 4,
+      "registeredAt": "2024-10-10T11:00:00.000Z"
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 13,
+      "registeredAt": "2024-10-11T10:00:00.000Z"
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 20,
+      "registeredAt": "2024-10-12T15:30:00.000Z"
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 0,
+      "registeredAt": "2024-10-02T16:45:00.000Z"
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 3,
+      "registeredAt": "2024-10-08T10:30:00.000Z"
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 27,
+      "registeredAt": "2024-10-13T11:00:00.000Z"
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 33,
+      "registeredAt": "2024-10-14T14:20:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 1,
+      "registeredAt": "2024-10-03T13:20:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 2,
+      "registeredAt": "2024-10-04T15:00:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 8,
+      "registeredAt": "2024-10-09T12:00:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 18,
+      "registeredAt": "2024-10-15T09:30:00.000Z"
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 25,
+      "registeredAt": "2024-10-16T16:00:00.000Z"
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 5,
+      "registeredAt": "2024-10-06T08:45:00.000Z"
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 9,
+      "registeredAt": "2024-10-11T14:15:00.000Z"
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 35,
+      "registeredAt": "2024-10-17T10:45:00.000Z"
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 42,
+      "registeredAt": "2024-10-18T13:00:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 7,
+      "registeredAt": "2024-10-07T17:30:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 10,
+      "registeredAt": "2024-10-12T10:00:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 15,
+      "registeredAt": "2024-10-19T11:15:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 30,
+      "registeredAt": "2024-10-20T14:45:00.000Z"
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 48,
+      "registeredAt": "2024-10-21T09:00:00.000Z"
+    }
   ],
   "favorites": [
-    { "userId": "user-1", "conferenceId": 1 },
-    { "userId": "user-1", "conferenceId": 9 },
-    { "userId": "user-1", "conferenceId": 19 },
-    { "userId": "user-1", "conferenceId": 27 },
-    { "userId": "user-1", "conferenceId": 47 }
+    {
+      "userId": "user-1",
+      "conferenceId": 2
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 8
+    },
+    {
+      "userId": "user-1",
+      "conferenceId": 19
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 1
+    },
+    {
+      "userId": "user-2",
+      "conferenceId": 11
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 4
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 17
+    },
+    {
+      "userId": "user-3",
+      "conferenceId": 27
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 12
+    },
+    {
+      "userId": "user-4",
+      "conferenceId": 28
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 6
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 14
+    },
+    {
+      "userId": "user-5",
+      "conferenceId": 36
+    }
   ]
 }
