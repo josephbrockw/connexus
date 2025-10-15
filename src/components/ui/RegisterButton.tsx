@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle, Loader2 } from 'lucide-react';
+import { ConfirmationModal } from './ConfirmationModal';
 
 interface RegisterButtonProps {
   conferenceId: string;
@@ -12,9 +13,15 @@ interface RegisterButtonProps {
 
 export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: RegisterButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
+  const [showRegisterModal, setShowRegisterModal] = useState(false);
+  const [showUnregisterModal, setShowUnregisterModal] = useState(false);
   const router = useRouter();
 
-  const handleRegister = async () => {
+  const handleRegisterClick = () => {
+    setShowRegisterModal(true);
+  };
+
+  const handleRegisterConfirm = async () => {
     setIsLoading(true);
     
     try {
@@ -32,7 +39,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
         throw new Error(data.error || 'Failed to register');
       }
 
-      // Refresh the page to show updated registration status
+      setShowRegisterModal(false);
       router.refresh();
     } catch (error) {
       console.error('Registration error:', error);
@@ -42,11 +49,11 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
     }
   };
 
-  const handleUnregister = async () => {
-    if (!confirm('Are you sure you want to unregister from this conference?')) {
-      return;
-    }
+  const handleUnregisterClick = () => {
+    setShowUnregisterModal(true);
+  };
 
+  const handleUnregisterConfirm = async () => {
     setIsLoading(true);
     
     try {
@@ -64,7 +71,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
         throw new Error(data.error || 'Failed to unregister');
       }
 
-      // Refresh the page to show updated registration status
+      setShowUnregisterModal(false);
       router.refresh();
     } catch (error) {
       console.error('Unregister error:', error);
@@ -76,49 +83,61 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut }: Regist
 
   if (isRegistered) {
     return (
-      <div className="space-y-4">
-        <div className="flex items-center gap-3 p-4 bg-success/10 border border-success/30 rounded-lg">
-          <CheckCircle className="w-6 h-6 text-success flex-shrink-0" />
-          <div>
-            <p className="font-semibold text-success">You're registered!</p>
-            <p className="text-sm text-text-secondary">We'll send you updates about this conference</p>
+      <>
+        <div className="space-y-4">
+          <div className="flex items-center gap-3 p-4 bg-success/10 border border-success/30 rounded-lg">
+            <CheckCircle className="w-6 h-6 text-success flex-shrink-0" />
+            <div>
+              <p className="font-semibold text-success">You're registered!</p>
+              <p className="text-sm text-text-secondary">We'll send you updates about this conference</p>
+            </div>
           </div>
+          
+          <button
+            onClick={handleUnregisterClick}
+            disabled={isLoading}
+            className="w-full px-6 py-3 bg-surface border border-border text-text font-medium rounded-lg hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Unregister
+          </button>
         </div>
-        
-        <button
-          onClick={handleUnregister}
-          disabled={isLoading}
-          className="w-full px-6 py-3 bg-surface border border-border text-text font-medium rounded-lg hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isLoading ? (
-            <span className="flex items-center justify-center gap-2">
-              <Loader2 className="w-5 h-5 animate-spin" />
-              Unregistering...
-            </span>
-          ) : (
-            'Unregister'
-          )}
-        </button>
-      </div>
+
+        <ConfirmationModal
+          isOpen={showUnregisterModal}
+          onClose={() => setShowUnregisterModal(false)}
+          onConfirm={handleUnregisterConfirm}
+          title="Unregister from Conference"
+          message="Are you sure you want to unregister from this conference? You can always register again later if spots are available."
+          confirmText="Yes, Unregister"
+          cancelText="Cancel"
+          variant="danger"
+          isLoading={isLoading}
+        />
+      </>
     );
   }
 
   return (
-    <button
-      onClick={handleRegister}
-      disabled={isLoading || isSoldOut}
-      className="w-full px-6 py-4 bg-gradient-to-r from-primary to-accent text-white font-semibold text-lg rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
-    >
-      {isLoading ? (
-        <span className="flex items-center justify-center gap-2">
-          <Loader2 className="w-5 h-5 animate-spin" />
-          Registering...
-        </span>
-      ) : isSoldOut ? (
-        'Sold Out'
-      ) : (
-        'Register Now'
-      )}
-    </button>
+    <>
+      <button
+        onClick={handleRegisterClick}
+        disabled={isLoading || isSoldOut}
+        className="w-full px-6 py-4 bg-gradient-to-r from-primary to-accent text-white font-semibold text-lg rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {isSoldOut ? 'Sold Out' : 'Register Now'}
+      </button>
+
+      <ConfirmationModal
+        isOpen={showRegisterModal}
+        onClose={() => setShowRegisterModal(false)}
+        onConfirm={handleRegisterConfirm}
+        title="Confirm Registration"
+        message="Are you ready to register for this conference? You'll receive a confirmation email with all the details."
+        confirmText="Yes, Register Me"
+        cancelText="Cancel"
+        variant="success"
+        isLoading={isLoading}
+      />
+    </>
   );
 }
