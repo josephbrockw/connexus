@@ -66,8 +66,14 @@ export function FilterableConferenceList({
   // Reset and fetch when filters change
   useEffect(() => {
     reset();
-    loadMore();
-  }, [fetchData, reset, loadMore]);
+  }, [fetchData, reset]);
+  
+  // Load initial data after reset
+  useEffect(() => {
+    if (conferences.length === 0 && !isLoading && hasMore) {
+      loadMore();
+    }
+  }, [conferences.length, isLoading, hasMore, loadMore]);
 
   return (
     <>
