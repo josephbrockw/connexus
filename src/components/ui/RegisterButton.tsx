@@ -6,6 +6,7 @@ import { CheckCircle } from 'lucide-react';
 import { ConfirmationModal } from './ConfirmationModal';
 import { RegistrationModal } from './RegistrationModal';
 import { RegistrationFormData } from '@/types/user';
+import { API_ROUTES } from '@/config/routes';
 
 interface RegisterButtonProps {
   conferenceId: string;
@@ -31,7 +32,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
     setIsLoading(true);
     
     try {
-      const response = await fetch('/api/conferences/register', {
+      const response = await fetch(API_ROUTES.CONFERENCES.REGISTER, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +68,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
     setIsLoading(true);
     
     try {
-      const response = await fetch('/api/conferences/unregister', {
+      const response = await fetch(API_ROUTES.CONFERENCES.UNREGISTER, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

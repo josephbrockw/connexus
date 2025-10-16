@@ -6,6 +6,8 @@ import { ConferenceCard } from '@/components/conference/ConferenceCard';
 import { ConferenceFilters as FilterType, Conference } from '@/lib/filterConferences';
 import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';
+import { PAGINATION } from '@/config/pagination';
+import { API_ROUTES } from '@/config/routes';
 
 interface FilterableConferenceListProps {
   availableCategories: string[];
@@ -74,11 +76,11 @@ export function FilterableConferenceList({
       }
       
       // Add pagination params
-      params.set('limit', '15');
+      params.set('limit', PAGINATION.DEFAULT_PAGE_SIZE.toString());
       params.set('offset', currentOffset.toString());
       
       // Fetch from API
-      const response = await fetch(`/api/conferences/search?${params.toString()}`);
+      const response = await fetch(`${API_ROUTES.CONFERENCES.SEARCH}?${params.toString()}`);
       
       if (!response.ok) {
         throw new Error('Failed to fetch conferences');
@@ -117,7 +119,7 @@ export function FilterableConferenceList({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && hasMore && !isLoading && !isLoadingMore) {
-          const newOffset = offset + 15;
+          const newOffset = offset + PAGINATION.DEFAULT_PAGE_SIZE;
           setOffset(newOffset);
           fetchConferences(newOffset, true);
         }

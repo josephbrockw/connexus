@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
 import { db } from '@/db';
 import { filterConferences, ConferenceFilters } from '@/lib/filterConferences';
+import { PAGINATION } from '@/config/pagination';
 
 export async function GET(request: NextRequest) {
   try {
@@ -36,8 +37,8 @@ export async function GET(request: NextRequest) {
       : Infinity;
 
     // Pagination parameters
-    const limit = searchParams.get('limit') ? Number(searchParams.get('limit')) : 15;
-    const offset = searchParams.get('offset') ? Number(searchParams.get('offset')) : 0;
+    const limit = searchParams.get('limit') ? Number(searchParams.get('limit')) : PAGINATION.DEFAULT_PAGE_SIZE;
+    const offset = searchParams.get('offset') ? Number(searchParams.get('offset')) : PAGINATION.DEFAULT_OFFSET;
 
     // Fetch all conferences from database
     const allConferences = await db.conference.findMany({

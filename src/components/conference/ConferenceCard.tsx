@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/Badge';
 import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
+import { API_ROUTES, APP_ROUTES } from '@/config/routes';
 
 interface ConferenceCardProps {
   conference: {
@@ -37,14 +38,14 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
 
     if (!userId) {
       // Redirect to sign in if not authenticated
-      router.push('/auth/signin');
+      router.push(APP_ROUTES.AUTH.SIGNIN);
       return;
     }
 
     setIsLoading(true);
 
     try {
-      const endpoint = isFavorite ? '/api/conferences/unfavorite' : '/api/conferences/favorite';
+      const endpoint = isFavorite ? API_ROUTES.CONFERENCES.UNFAVORITE : API_ROUTES.CONFERENCES.FAVORITE;
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
@@ -70,7 +71,7 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
   const percentFull = (conference.currentAttendees / conference.maxAttendees) * 100;
 
   return (
-    <Link href={`/conferences/${conference.id}`} className="block cursor-pointer h-full">
+    <Link href={APP_ROUTES.CONFERENCES.DETAIL(conference.id)} className="block cursor-pointer h-full">
       <div className="group relative overflow-hidden rounded-xl border border-border bg-surface hover:shadow-lg transition-all duration-300 h-full flex flex-col">
         {/* Featured Badge */}
         {conference.isFeatured && (
@@ -111,7 +112,7 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
 
         {/* Content */}
         <div className="p-5 flex-1 flex flex-col">
-          <h3 className="text-xl font-bold text-secondary mb-2 group-hover:text-primary transition-colors line-clamp-1">
+          <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors line-clamp-1">
             {conference.name}
           </h3>
           

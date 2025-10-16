@@ -2,12 +2,14 @@
  * Centralized validation library for form fields
  */
 
+import { VALIDATION } from '@/config/validation';
+
 // Validation result type
 export type ValidationResult = string | undefined;
 
-// Common regex patterns
-export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-export const PHONE_REGEX = /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,9}$/;
+// Re-export regex patterns for backward compatibility
+export const EMAIL_REGEX = VALIDATION.EMAIL_REGEX;
+export const PHONE_REGEX = VALIDATION.PHONE_REGEX;
 
 /**
  * Validates that a field is not empty
@@ -127,7 +129,7 @@ export function validateForm<T extends Record<string, any>>(
  */
 export const registrationValidationRules = {
   name: (value: string) => 
-    requiredValidator(value, 'Name') || minLengthValidator(value, 2, 'Name'),
+    requiredValidator(value, 'Name') || minLengthValidator(value, VALIDATION.MIN_NAME_LENGTH, 'Name'),
   
   email: (value: string) => 
     emailValidator(value, true),
@@ -156,10 +158,10 @@ export const conferenceValidationRules = {
     requiredValidator(value, 'Location'),
   
   maxAttendees: (value: number) => 
-    numberRangeValidator(value, 1, null, 'Max attendees'),
+    numberRangeValidator(value, VALIDATION.MIN_ATTENDEES, null, 'Max attendees'),
   
   price: (value: number) => 
-    numberRangeValidator(value, 0, null, 'Price'),
+    numberRangeValidator(value, VALIDATION.MIN_PRICE, null, 'Price'),
   
   category: (value: string[]) => 
     arrayNotEmptyValidator(value, 'Category'),

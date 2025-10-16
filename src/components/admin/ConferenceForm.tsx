@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { validateForm, conferenceValidationRules } from '@/lib/validation';
 import { ConferenceFormData } from '@/types/conference';
+import { API_ROUTES, APP_ROUTES } from '@/config/routes';
 
 interface ConferenceFormProps {
   conference?: ConferenceFormData;
@@ -49,9 +50,9 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
     setIsSubmitting(true);
 
     try {
-      const url = isEdit 
-        ? `/api/admin/conferences/${conference?.id}`
-        : '/api/admin/conferences';
+      const url = isEdit && conference?.id
+        ? API_ROUTES.ADMIN.CONFERENCES.UPDATE(conference.id)
+        : API_ROUTES.ADMIN.CONFERENCES.CREATE;
       
       const method = isEdit ? 'PUT' : 'POST';
 
@@ -69,7 +70,7 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
         throw new Error(data.error || 'Failed to save conference');
       }
 
-      router.push('/admin');
+      router.push(APP_ROUTES.ADMIN.HOME);
       router.refresh();
     } catch (error) {
       console.error('Submit error:', error);
