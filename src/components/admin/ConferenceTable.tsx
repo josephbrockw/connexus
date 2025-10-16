@@ -7,6 +7,8 @@ import { useRouter } from 'next/navigation';
 import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
 import { Badge } from '@/components/ui/Badge';
 import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
+import { deleteConference } from '@/lib/api/adminApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface Conference {
   id: string;
@@ -36,19 +38,14 @@ export function ConferenceTable({ conferences }: ConferenceTableProps) {
     setIsDeleting(true);
     
     try {
-      const response = await fetch(`/api/admin/conferences/${deleteId}`, {
-        method: 'DELETE',
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to delete conference');
-      }
+      await deleteConference(deleteId);
 
       setDeleteId(null);
       router.refresh();
     } catch (error) {
-      console.error('Delete error:', error);
-      alert(error instanceof Error ? error.message : 'Failed to delete conference');
+      console.error('Error deleting conference:', error);
+      const message = error instanceof ApiError ? error.message : 'Failed to delete conference';
+      alert(message);
     } finally {
       setIsDeleting(false);
     }

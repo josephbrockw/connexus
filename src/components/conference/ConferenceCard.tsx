@@ -7,7 +7,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/Badge';
 import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
-import { API_ROUTES, APP_ROUTES } from '@/config/routes';
+import { APP_ROUTES } from '@/config/routes';
+import { toggleFavorite } from '@/lib/api/favoriteApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface ConferenceCardProps {
   conference: {
@@ -45,23 +47,13 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
     setIsLoading(true);
 
     try {
-      const endpoint = isFavorite ? API_ROUTES.CONFERENCES.UNFAVORITE : API_ROUTES.CONFERENCES.FAVORITE;
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ conferenceId: conference.id }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to update favorite');
-      }
-
+      await toggleFavorite(conference.id, isFavorite);
       setIsFavorite(!isFavorite);
       router.refresh();
     } catch (error) {
       console.error('Error updating favorite:', error);
+      const message = error instanceof ApiError ? error.message : 'Failed to update favorite';
+      alert(message);
     } finally {
       setIsLoading(false);
     }

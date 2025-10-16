@@ -7,7 +7,8 @@ import { ConferenceFilters as FilterType, Conference } from '@/lib/filterConfere
 import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';
 import { PAGINATION } from '@/config/pagination';
-import { API_ROUTES } from '@/config/routes';
+import { searchConferences } from '@/lib/api/conferenceApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface FilterableConferenceListProps {
   availableCategories: string[];
@@ -48,45 +49,15 @@ export function FilterableConferenceList({
     }
     
     try {
-      // Build query params
-      const params = new URLSearchParams();
-      
-      if (debouncedSearchQuery) {
-        params.set('search', debouncedSearchQuery);
-      }
-      
-      if (filters.categories.length > 0) {
-        params.set('categories', filters.categories.join(','));
-      }
-      
-      if (filters.dateRange.start) {
-        params.set('startDate', filters.dateRange.start.toISOString());
-      }
-      
-      if (filters.dateRange.end) {
-        params.set('endDate', filters.dateRange.end.toISOString());
-      }
-      
-      if (filters.priceRange.min > 0) {
-        params.set('minPrice', filters.priceRange.min.toString());
-      }
-      
-      if (filters.priceRange.max < Infinity) {
-        params.set('maxPrice', filters.priceRange.max.toString());
-      }
-      
-      // Add pagination params
-      params.set('limit', PAGINATION.DEFAULT_PAGE_SIZE.toString());
-      params.set('offset', currentOffset.toString());
-      
-      // Fetch from API
-      const response = await fetch(`${API_ROUTES.CONFERENCES.SEARCH}?${params.toString()}`);
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch conferences');
-      }
-      
-      const data = await response.json();
+      // Fetch from API using conferenceApi
+      const data = await searchConferences({
+        searchQuery: filters.searchQuery || undefined,
+        categories: filters.categories.length > 0 ? filters.categories : undefined,
+        dateRange: filters.dateRange,
+        priceRange: filters.priceRange,
+        limit: PAGINATION.DEFAULT_PAGE_SIZE,
+        offset: currentOffset,
+      });
       
       if (append) {
         setConferences(prev => [...prev, ...data.conferences]);
@@ -97,11 +68,9 @@ export function FilterableConferenceList({
       setTotal(data.pagination.total);
       setHasMore(data.pagination.hasMore);
     } catch (error) {
-      console.error('Error fetching conferences:', error);
-      if (!append) {
-        setConferences([]);
-        setTotal(0);
-      }
+      console.error('Failed to fetch conferences:', error);
+      const message = error instanceof ApiError ? error.message : 'Failed to load conferences';
+      alert(message);
     } finally {
       setIsLoading(false);
       setIsLoadingMore(false);

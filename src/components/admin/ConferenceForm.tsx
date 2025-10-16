@@ -9,7 +9,9 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { validateForm, conferenceValidationRules } from '@/lib/validation';
 import { ConferenceFormData } from '@/types/conference';
-import { API_ROUTES, APP_ROUTES } from '@/config/routes';
+import { APP_ROUTES } from '@/config/routes';
+import { createConference, updateConference } from '@/lib/api/adminApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface ConferenceFormProps {
   conference?: ConferenceFormData;
@@ -50,31 +52,18 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
     setIsSubmitting(true);
 
     try {
-      const url = isEdit && conference?.id
-        ? API_ROUTES.ADMIN.CONFERENCES.UPDATE(conference.id)
-        : API_ROUTES.ADMIN.CONFERENCES.CREATE;
-      
-      const method = isEdit ? 'PUT' : 'POST';
-
-      const response = await fetch(url, {
-        method,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to save conference');
+      if (isEdit && conference?.id) {
+        await updateConference(conference.id, formData);
+      } else {
+        await createConference(formData);
       }
 
       router.push(APP_ROUTES.ADMIN.HOME);
       router.refresh();
     } catch (error) {
       console.error('Submit error:', error);
-      alert(error instanceof Error ? error.message : 'Failed to save conference');
+      const message = error instanceof ApiError ? error.message : 'Failed to save conference';
+      alert(message);
     } finally {
       setIsSubmitting(false);
     }

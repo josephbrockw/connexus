@@ -6,7 +6,8 @@ import { CheckCircle } from 'lucide-react';
 import { ConfirmationModal } from './ConfirmationModal';
 import { RegistrationModal } from './RegistrationModal';
 import { RegistrationFormData } from '@/types/user';
-import { API_ROUTES } from '@/config/routes';
+import { registerForConference, unregisterFromConference } from '@/lib/api/conferenceApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface RegisterButtonProps {
   conferenceId: string;
@@ -32,29 +33,14 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
     setIsLoading(true);
     
     try {
-      const response = await fetch(API_ROUTES.CONFERENCES.REGISTER, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          conferenceId,
-          ...formData 
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to register');
-      }
+      await registerForConference(conferenceId, formData);
 
       setShowRegisterModal(false);
       router.refresh();
     } catch (error) {
       console.error('Registration error:', error);
-      alert(error instanceof Error ? error.message : 'Failed to register for conference');
-      throw error;
+      const message = error instanceof ApiError ? error.message : 'Failed to register for conference';
+      alert(message);
     } finally {
       setIsLoading(false);
     }
@@ -68,25 +54,14 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
     setIsLoading(true);
     
     try {
-      const response = await fetch(API_ROUTES.CONFERENCES.UNREGISTER, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ conferenceId }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to unregister');
-      }
+      await unregisterFromConference(conferenceId);
 
       setShowUnregisterModal(false);
       router.refresh();
     } catch (error) {
       console.error('Unregister error:', error);
-      alert(error instanceof Error ? error.message : 'Failed to unregister from conference');
+      const message = error instanceof ApiError ? error.message : 'Failed to unregister from conference';
+      alert(message);
     } finally {
       setIsLoading(false);
     }

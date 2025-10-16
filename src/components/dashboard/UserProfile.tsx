@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { User as UserIcon, Mail, Calendar, Edit, X, Check } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { updateUserProfile } from '@/lib/api/userApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface UserProfileProps {
   user: {
@@ -47,24 +49,13 @@ export function UserProfile({ user }: UserProfileProps) {
     setError('');
 
     try {
-      const response = await fetch('/api/user/profile', {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to update profile');
-      }
+      await updateUserProfile(formData);
 
       setIsEditing(false);
       router.refresh();
     } catch (error) {
-      setError(error instanceof Error ? error.message : 'Failed to update profile');
+      const message = error instanceof ApiError ? error.message : 'Failed to update profile';
+      setError(message);
     } finally {
       setIsLoading(false);
     }

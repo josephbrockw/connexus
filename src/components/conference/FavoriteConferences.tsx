@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { CompactConferenceCard } from '@/components/conference/CompactConferenceCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { DashboardSection } from '@/components/ui/DashboardSection';
+import { removeFavorite } from '@/lib/api/favoriteApi';
+import { ApiError } from '@/lib/api/apiClient';
 
 interface Conference {
   id: string;
@@ -33,22 +35,13 @@ export function FavoriteConferences({ favorites, userId }: FavoriteConferencesPr
 
   const handleFavoriteToggle = async (conferenceId: string) => {
     try {
-      const response = await fetch('/api/conferences/unfavorite', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ conferenceId }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to remove favorite');
-      }
+      await removeFavorite(conferenceId);
 
       router.refresh();
     } catch (error) {
-      console.error('Error removing favorite:', error);
-      alert('Failed to remove from favorites');
+      console.error('Error unfavoriting conference:', error);
+      const message = error instanceof ApiError ? error.message : 'Failed to remove from favorites';
+      alert(message);
     }
   };
 
