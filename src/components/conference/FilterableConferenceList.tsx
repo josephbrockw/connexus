@@ -4,7 +4,6 @@ import { useEffect, useCallback } from 'react';
 import { ConferenceFilters } from '@/components/conference/ConferenceFilters';
 import { ConferenceCard } from '@/components/conference/ConferenceCard';
 import { Conference } from '@/lib/filterConferences';
-import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useConferenceFilters } from '@/hooks/useConferenceFilters';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
@@ -22,7 +21,6 @@ export function FilterableConferenceList({
   priceRange,
   userId,
 }: FilterableConferenceListProps) {
-  const router = useRouter();
   const { filters, setFilters } = useConferenceFilters({
     priceRange: { min: priceRange.min, max: priceRange.max },
   });
@@ -33,7 +31,7 @@ export function FilterableConferenceList({
   // Fetch function for infinite scroll
   const fetchData = useCallback(async (offset: number) => {
     const result = await searchConferences({
-      searchQuery: filters.searchQuery || undefined,
+      searchQuery: debouncedSearchQuery || undefined,
       categories: filters.categories.length > 0 ? filters.categories : undefined,
       dateRange: filters.dateRange,
       priceRange: filters.priceRange,

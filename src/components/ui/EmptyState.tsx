@@ -19,6 +19,7 @@ export function EmptyState({
   return (
     <div className="text-center py-12">
       <Icon className="w-16 h-16 text-text-secondary mx-auto mb-4 opacity-50" />
+      <h3 className="text-xl font-semibold text-text-heading mb-2">{title}</h3>
       <p className="text-text-secondary mb-4">{description}</p>
       {actionLabel && actionHref && (
         <Link

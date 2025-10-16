@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
 import { db } from '@/db';
-import { filterConferences, ConferenceFilters } from '@/lib/filterConferences';
+import { filterConferences, ConferenceFilters, Conference } from '@/lib/filterConferences';
 import { PAGINATION } from '@/config/pagination';
 
 export async function GET(request: NextRequest) {
@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
       priceRange: { min: minPrice, max: maxPrice },
     };
 
-    const filteredConferences = filterConferences(allConferences as any, filters);
+    const filteredConferences = filterConferences(allConferences as Conference[], filters);
 
     // Apply pagination
     const total = filteredConferences.length;

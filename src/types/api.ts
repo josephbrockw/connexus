@@ -5,7 +5,7 @@
 /**
  * Generic API response wrapper
  */
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;
   error?: string;
@@ -15,7 +15,7 @@ export interface ApiResponse<T = any> {
 /**
  * Paginated API response
  */
-export interface PaginatedResponse<T = any> {
+export interface PaginatedResponse<T = unknown> {
   data: T[];
   pagination: {
     total: number;
@@ -32,12 +32,12 @@ export interface ApiError {
   error: string;
   message?: string;
   statusCode?: number;
-  details?: Record<string, any>;
+  details?: Record<string, unknown>;
 }
 
 /**
  * Search/Filter API response
  */
-export interface SearchResponse<T = any> extends PaginatedResponse<T> {
+export interface SearchResponse<T = unknown> extends PaginatedResponse<T> {
   conferences: T[];
 }

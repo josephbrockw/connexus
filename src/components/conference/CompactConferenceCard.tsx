@@ -4,7 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Clock, Heart } from 'lucide-react';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/Badge';
 import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
 
@@ -37,7 +36,6 @@ export function CompactConferenceCard({
   onFavoriteToggle,
 }: CompactConferenceCardProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const router = useRouter();
   const categories = JSON.parse(conference.category) as string[];
 
   const getTimeUntil = (date: Date) => {

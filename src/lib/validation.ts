@@ -102,9 +102,9 @@ export function arrayNotEmptyValidator(value: unknown[], fieldName: string): Val
 /**
  * Generic form validator that validates multiple fields
  */
-export function validateForm<T extends Record<string, any>>(
+export function validateForm<T extends Record<string, unknown>>(
   data: T,
-  validationRules: Partial<Record<keyof T, (value: any) => ValidationResult>>
+  validationRules: Partial<Record<keyof T, (value: T[keyof T]) => ValidationResult>>
 ): { isValid: boolean; errors: Partial<Record<keyof T, string>> } {
   const errors: Partial<Record<keyof T, string>> = {};
   
@@ -127,7 +127,7 @@ export function validateForm<T extends Record<string, any>>(
 /**
  * Validation rules for registration form
  */
-export const registrationValidationRules = {
+export const registrationValidationRules: Record<string, (value: string) => ValidationResult> = {
   name: (value: string) => 
     requiredValidator(value, 'Name') || minLengthValidator(value, VALIDATION.MIN_NAME_LENGTH, 'Name'),
   
@@ -137,32 +137,32 @@ export const registrationValidationRules = {
   phone: (value: string) => 
     phoneValidator(value, false),
   
-  company: (value: string) => 
+  company: () => 
     undefined, // Optional field, no validation needed
 };
 
 /**
  * Validation rules for conference form
  */
-export const conferenceValidationRules = {
-  name: (value: string) => 
-    requiredValidator(value, 'Conference name'),
+export const conferenceValidationRules: Record<string, (value: unknown) => ValidationResult> = {
+  name: (value: unknown) => 
+    requiredValidator(value as string, 'Conference name'),
   
-  description: (value: string) => 
-    requiredValidator(value, 'Description'),
+  description: (value: unknown) => 
+    requiredValidator(value as string, 'Description'),
   
-  date: (value: string) => 
-    requiredValidator(value, 'Date'),
+  date: (value: unknown) => 
+    requiredValidator(value as string, 'Date'),
   
-  location: (value: string) => 
-    requiredValidator(value, 'Location'),
+  location: (value: unknown) => 
+    requiredValidator(value as string, 'Location'),
   
-  maxAttendees: (value: number) => 
-    numberRangeValidator(value, VALIDATION.MIN_ATTENDEES, null, 'Max attendees'),
+  maxAttendees: (value: unknown) => 
+    numberRangeValidator(value as number, VALIDATION.MIN_ATTENDEES, null, 'Max attendees'),
   
-  price: (value: number) => 
-    numberRangeValidator(value, VALIDATION.MIN_PRICE, null, 'Price'),
+  price: (value: unknown) => 
+    numberRangeValidator(value as number, VALIDATION.MIN_PRICE, null, 'Price'),
   
-  category: (value: string[]) => 
-    arrayNotEmptyValidator(value, 'Category'),
+  category: (value: unknown) => 
+    arrayNotEmptyValidator(value as unknown[], 'Category'),
 };

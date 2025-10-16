@@ -43,7 +43,7 @@ export interface ConferenceWithRelations extends Conference {
 /**
  * Conference form data (for creating/editing)
  */
-export interface ConferenceFormData {
+export interface ConferenceFormData extends Record<string, unknown> {
   id?: string;
   name: string;
   description: string;

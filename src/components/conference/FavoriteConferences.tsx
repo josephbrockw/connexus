@@ -30,7 +30,7 @@ interface FavoriteConferencesProps {
   userId: string;
 }
 
-export function FavoriteConferences({ favorites, userId }: FavoriteConferencesProps) {
+export function FavoriteConferences({ favorites }: FavoriteConferencesProps) {
   const router = useRouter();
 
   const handleFavoriteToggle = async (conferenceId: string) => {

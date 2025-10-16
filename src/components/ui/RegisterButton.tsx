@@ -74,8 +74,8 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
           <div className="flex items-center gap-3 p-4 bg-success/10 border border-success/30 rounded-lg">
             <CheckCircle className="w-6 h-6 text-success flex-shrink-0" />
             <div>
-              <p className="font-semibold text-success">You're registered!</p>
-              <p className="text-sm text-text-secondary">We'll send you updates about this conference</p>
+              <p className="font-semibold text-success">You&apos;re registered!</p>
+              <p className="text-sm text-text-secondary">We&apos;ll send you updates about this conference</p>
             </div>
           </div>
           

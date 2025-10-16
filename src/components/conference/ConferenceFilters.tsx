@@ -198,7 +198,7 @@ export function ConferenceFilters({
             <span className="text-sm text-text-secondary">Active filters:</span>
             {filters.searchQuery && (
               <Badge variant="primary" size="sm">
-                Search: "{filters.searchQuery}"
+                Search: &quot;{filters.searchQuery}&quot;
               </Badge>
             )}
             {filters.categories.map((category) => (

@@ -77,7 +77,11 @@ console.log('Starting database seed...')
       data: {
         userId: userMap.get(regData.userId)!,
         conferenceId: conferenceIds[regData.conferenceId],
-        registeredAt: new Date(regData.registeredAt)
+        registeredAt: new Date(regData.registeredAt),
+        name: regData.name,
+        email: regData.email,
+        phone: regData.phone || null,
+        company: regData.company || null,
       }
     })
   }

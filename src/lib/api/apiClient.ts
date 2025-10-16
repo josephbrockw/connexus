@@ -1,12 +1,10 @@
 /* Base API client with centralized error handling */
 
-import { ApiResponse } from '@/types/api';
-
 export class ApiError extends Error {
   constructor(
     message: string,
     public statusCode?: number,
-    public data?: any
+    public data?: unknown
   ) {
     super(message);
     this.name = 'ApiError';
@@ -18,7 +16,7 @@ interface FetchOptions extends RequestInit {
 }
 
 /* Base fetch wrapper with error handling */
-export async function apiClient<T = any>(
+export async function apiClient<T = unknown>(
   url: string,
   options: FetchOptions = {}
 ): Promise<T> {
@@ -71,30 +69,30 @@ export async function apiClient<T = any>(
 
 /* HTTP method helpers */
 export const api = {
-  get: <T = any>(url: string, options?: FetchOptions) =>
+  get: <T = unknown>(url: string, options?: FetchOptions) =>
     apiClient<T>(url, { ...options, method: 'GET' }),
 
-  post: <T = any>(url: string, body?: any, options?: FetchOptions) =>
+  post: <T = unknown>(url: string, body?: unknown, options?: FetchOptions) =>
     apiClient<T>(url, {
       ...options,
       method: 'POST',
       body: body ? JSON.stringify(body) : undefined,
     }),
 
-  put: <T = any>(url: string, body?: any, options?: FetchOptions) =>
+  put: <T = unknown>(url: string, body?: unknown, options?: FetchOptions) =>
     apiClient<T>(url, {
       ...options,
       method: 'PUT',
       body: body ? JSON.stringify(body) : undefined,
     }),
 
-  patch: <T = any>(url: string, body?: any, options?: FetchOptions) =>
+  patch: <T = unknown>(url: string, body?: unknown, options?: FetchOptions) =>
     apiClient<T>(url, {
       ...options,
       method: 'PATCH',
       body: body ? JSON.stringify(body) : undefined,
     }),
 
-  delete: <T = any>(url: string, options?: FetchOptions) =>
+  delete: <T = unknown>(url: string, options?: FetchOptions) =>
     apiClient<T>(url, { ...options, method: 'DELETE' }),
 };

@@ -1,13 +1,14 @@
 'use client'
 
 import { signIn, getProviders } from 'next-auth/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Image from 'next/image'
 import { Github } from 'lucide-react'
+import type { ClientSafeProvider } from 'next-auth/react'
 
-export default function SignIn() {
-  const [providers, setProviders] = useState<any>(null)
+function SignInContent() {
+  const [providers, setProviders] = useState<Record<string, ClientSafeProvider> | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get('callbackUrl') || '/'
@@ -67,7 +68,7 @@ export default function SignIn() {
 
           {/* Sign-in buttons */}
           <div className="space-y-4">
-            {Object.values(providers).map((provider: any) => (
+            {Object.values(providers).map((provider) => (
               <button
                 key={provider.name}
                 onClick={() => handleSignIn(provider.id)}
@@ -101,5 +102,17 @@ export default function SignIn() {
         </p>
       </div>
     </div>
+  )
+}
+
+export default function SignIn() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="animate-pulse text-text-secondary">Loading...</div>
+      </div>
+    }>
+      <SignInContent />
+    </Suspense>
   )
 }

@@ -29,8 +29,8 @@ export async function ConferenceList() {
   }
 
   // Extract metadata for filters
-  const availableCategories = getUniqueCategories(conferences as any);
-  const priceRange = getPriceRange(conferences as any);
+  const availableCategories = getUniqueCategories(conferences);
+  const priceRange = getPriceRange(conferences);
 
   return (
     <FilterableConferenceList

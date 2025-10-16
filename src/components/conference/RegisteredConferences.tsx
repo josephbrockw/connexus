@@ -26,7 +26,7 @@ interface RegisteredConferencesProps {
   userId: string;
 }
 
-export function RegisteredConferences({ registrations, userId }: RegisteredConferencesProps) {
+export function RegisteredConferences({ registrations }: RegisteredConferencesProps) {
   const upcomingConferences = registrations.filter(
     (reg) => new Date(reg.conference.date) > new Date()
   );

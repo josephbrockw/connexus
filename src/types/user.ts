@@ -31,7 +31,7 @@ export interface UserProfile {
 /**
  * Registration form data
  */
-export interface RegistrationFormData {
+export interface RegistrationFormData extends Record<string, string> {
   name: string;
   email: string;
   phone: string;

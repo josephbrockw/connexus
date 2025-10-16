@@ -58,7 +58,7 @@ export function filterConferences(
 }
 
 // Get unique categories from all conferences
-export function getUniqueCategories(conferences: Conference[]): string[] {
+export function getUniqueCategories(conferences: { category: string }[]): string[] {
   const categoriesSet = new Set<string>();
   
   conferences.forEach((conference) => {
@@ -70,7 +70,7 @@ export function getUniqueCategories(conferences: Conference[]): string[] {
 }
 
 // Get price range from all conferences
-export function getPriceRange(conferences: Conference[]): { min: number; max: number } {
+export function getPriceRange(conferences: { price: number }[]): { min: number; max: number } {
   if (conferences.length === 0) {
     return { min: 0, max: 1000 };
   }

@@ -148,7 +148,7 @@ export function RegistrationModal({
           {/* Info Text */}
           <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
             <p className="text-sm text-text-secondary">
-              By registering, you'll receive a confirmation email with all conference details and updates.
+              By registering, you&apos;ll receive a confirmation email with all conference details and updates.
             </p>
           </div>
 
