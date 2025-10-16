@@ -1,14 +1,15 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useCallback } from 'react';
 import { ConferenceFilters } from '@/components/conference/ConferenceFilters';
 import { ConferenceCard } from '@/components/conference/ConferenceCard';
-import { ConferenceFilters as FilterType, Conference } from '@/lib/filterConferences';
+import { Conference } from '@/lib/filterConferences';
 import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';
+import { useConferenceFilters } from '@/hooks/useConferenceFilters';
+import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { PAGINATION } from '@/config/pagination';
 import { searchConferences } from '@/lib/api/conferenceApi';
-import { ApiError } from '@/lib/api/apiClient';
 
 interface FilterableConferenceListProps {
   availableCategories: string[];
@@ -22,91 +23,51 @@ export function FilterableConferenceList({
   userId,
 }: FilterableConferenceListProps) {
   const router = useRouter();
-  const [filters, setFilters] = useState<FilterType>({
-    searchQuery: '',
-    categories: [],
-    dateRange: { start: null, end: null },
-    priceRange: { min: 0, max: Infinity },
+  const { filters, setFilters } = useConferenceFilters({
+    priceRange: { min: priceRange.min, max: priceRange.max },
   });
-  
-  const [conferences, setConferences] = useState<Conference[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [total, setTotal] = useState(0);
-  const [offset, setOffset] = useState(0);
-  const [hasMore, setHasMore] = useState(true);
-  const observerTarget = useRef<HTMLDivElement>(null);
   
   // Debounce search query to avoid excessive API calls
   const debouncedSearchQuery = useDebounce(filters.searchQuery, 500);
 
-  // Fetch conferences from API
-  const fetchConferences = useCallback(async (currentOffset: number, append: boolean = false) => {
-    if (append) {
-      setIsLoadingMore(true);
-    } else {
-      setIsLoading(true);
-    }
-    
-    try {
-      // Fetch from API using conferenceApi
-      const data = await searchConferences({
-        searchQuery: filters.searchQuery || undefined,
-        categories: filters.categories.length > 0 ? filters.categories : undefined,
-        dateRange: filters.dateRange,
-        priceRange: filters.priceRange,
-        limit: PAGINATION.DEFAULT_PAGE_SIZE,
-        offset: currentOffset,
-      });
-      
-      if (append) {
-        setConferences(prev => [...prev, ...data.conferences]);
-      } else {
-        setConferences(data.conferences);
-      }
-      
-      setTotal(data.pagination.total);
-      setHasMore(data.pagination.hasMore);
-    } catch (error) {
-      console.error('Failed to fetch conferences:', error);
-      const message = error instanceof ApiError ? error.message : 'Failed to load conferences';
-      alert(message);
-    } finally {
-      setIsLoading(false);
-      setIsLoadingMore(false);
-    }
+  // Fetch function for infinite scroll
+  const fetchData = useCallback(async (offset: number) => {
+    const result = await searchConferences({
+      searchQuery: filters.searchQuery || undefined,
+      categories: filters.categories.length > 0 ? filters.categories : undefined,
+      dateRange: filters.dateRange,
+      priceRange: filters.priceRange,
+      limit: PAGINATION.DEFAULT_PAGE_SIZE,
+      offset,
+    });
+
+    return {
+      data: result.conferences,
+      hasMore: result.pagination.hasMore,
+      total: result.pagination.total,
+    };
   }, [debouncedSearchQuery, filters.categories, filters.dateRange, filters.priceRange]);
+
+  // Use infinite scroll hook
+  const {
+    data: conferences,
+    isLoading,
+    isLoadingMore,
+    hasMore,
+    total,
+    observerTarget,
+    reset,
+    loadMore,
+  } = useInfiniteScroll<Conference>({
+    fetchData,
+    pageSize: PAGINATION.DEFAULT_PAGE_SIZE,
+  });
 
   // Reset and fetch when filters change
   useEffect(() => {
-    setOffset(0);
-    fetchConferences(0, false);
-  }, [fetchConferences]);
-
-  // Infinite scroll observer
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && hasMore && !isLoading && !isLoadingMore) {
-          const newOffset = offset + PAGINATION.DEFAULT_PAGE_SIZE;
-          setOffset(newOffset);
-          fetchConferences(newOffset, true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    const currentTarget = observerTarget.current;
-    if (currentTarget) {
-      observer.observe(currentTarget);
-    }
-
-    return () => {
-      if (currentTarget) {
-        observer.unobserve(currentTarget);
-      }
-    };
-  }, [hasMore, isLoading, isLoadingMore, offset, fetchConferences]);
+    reset();
+    loadMore();
+  }, [fetchData, reset, loadMore]);
 
   return (
     <>

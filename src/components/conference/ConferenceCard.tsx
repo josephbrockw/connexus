@@ -3,13 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, Heart } from 'lucide-react';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/Badge';
 import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
 import { APP_ROUTES } from '@/config/routes';
-import { toggleFavorite } from '@/lib/api/favoriteApi';
-import { ApiError } from '@/lib/api/apiClient';
+import { useFavorite } from '@/hooks/useFavorite';
+import { useRouter } from 'next/navigation';
 
 interface ConferenceCardProps {
   conference: {
@@ -30,33 +28,23 @@ interface ConferenceCardProps {
 }
 
 export function ConferenceCard({ conference, isFavorited = false, userId }: ConferenceCardProps) {
-  const [isFavorite, setIsFavorite] = useState(isFavorited);
-  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  
+  const { isFavorite, isLoading, toggleFavorite: handleFavoriteToggle } = useFavorite({
+    conferenceId: conference.id,
+    initialFavorited: isFavorited,
+  });
 
   const handleFavoriteClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
 
     if (!userId) {
-      // Redirect to sign in if not authenticated
       router.push(APP_ROUTES.AUTH.SIGNIN);
       return;
     }
 
-    setIsLoading(true);
-
-    try {
-      await toggleFavorite(conference.id, isFavorite);
-      setIsFavorite(!isFavorite);
-      router.refresh();
-    } catch (error) {
-      console.error('Error updating favorite:', error);
-      const message = error instanceof ApiError ? error.message : 'Failed to update favorite';
-      alert(message);
-    } finally {
-      setIsLoading(false);
-    }
+    await handleFavoriteToggle();
   };
   const categories = JSON.parse(conference.category) as string[];
   const spotsLeft = conference.maxAttendees - conference.currentAttendees;
