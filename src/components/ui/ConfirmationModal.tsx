@@ -1,6 +1,6 @@
 'use client';
 
-import { Modal } from './Modal';
+import { Modal } from '@/components/ui/Modal';
 import { AlertCircle, CheckCircle, Loader2 } from 'lucide-react';
 
 interface ConfirmationModalProps {

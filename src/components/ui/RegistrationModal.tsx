@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
 import { Input } from '@/components/forms/Input';
 import { Button } from '@/components/ui/Button';
+import { Modal } from '@/components/ui/Modal';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -128,26 +128,14 @@ export function RegistrationModal({
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-surface rounded-xl border border-border max-w-md w-full max-h-[90vh] overflow-y-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-2xl font-bold text-text-heading">Complete Registration</h2>
-          <button
-            onClick={onClose}
-            disabled={isLoading}
-            className="p-2 hover:bg-background rounded-lg transition-colors disabled:opacity-50"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Complete Registration"
+      size="md"
+    >
+      <form onSubmit={handleSubmit} className="space-y-4">
           <Input
             name="name"
             label="Full Name"
@@ -204,27 +192,26 @@ export function RegistrationModal({
           </div>
 
           {/* Actions */}
-          <div className="flex gap-3 pt-4 border-t border-border">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={onClose}
-              disabled={isLoading}
-              fullWidth
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              isLoading={isLoading}
-              fullWidth
-            >
-              {isLoading ? 'Registering...' : 'Complete Registration'}
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div className="flex gap-3 pt-4 border-t border-border">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={onClose}
+            disabled={isLoading}
+            fullWidth
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            variant="primary"
+            isLoading={isLoading}
+            fullWidth
+          >
+            {isLoading ? 'Registering...' : 'Complete Registration'}
+          </Button>
+        </div>
+      </form>
+    </Modal>
   );
 }
