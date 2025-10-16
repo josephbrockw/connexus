@@ -7,6 +7,7 @@ import { Input } from '@/components/forms/Input';
 import { Textarea } from '@/components/forms/Textarea';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
+import { validateForm, conferenceValidationRules } from '@/lib/validation';
 
 interface Conference {
   id?: string;
@@ -43,45 +44,16 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
 
   const [categoryInput, setCategoryInput] = useState('');
 
-  const validateForm = (): boolean => {
-    const newErrors: Record<string, string> = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Conference name is required';
-    }
-
-    if (!formData.description.trim()) {
-      newErrors.description = 'Description is required';
-    }
-
-    if (!formData.date) {
-      newErrors.date = 'Date is required';
-    }
-
-    if (!formData.location.trim()) {
-      newErrors.location = 'Location is required';
-    }
-
-    if (formData.maxAttendees < 1) {
-      newErrors.maxAttendees = 'Max attendees must be at least 1';
-    }
-
-    if (formData.price < 0) {
-      newErrors.price = 'Price cannot be negative';
-    }
-
-    if (formData.category.length === 0) {
-      newErrors.category = 'At least one category is required';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const validateFormData = (): boolean => {
+    const { isValid, errors: validationErrors } = validateForm(formData, conferenceValidationRules);
+    setErrors(validationErrors);
+    return isValid;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm()) {
+    if (!validateFormData()) {
       return;
     }
 

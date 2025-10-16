@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Input } from '@/components/forms/Input';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
+import { validateForm, registrationValidationRules } from '@/lib/validation';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -51,55 +52,20 @@ export function RegistrationModal({
   }, [isOpen, userData]);
 
   const validateField = (field: keyof RegistrationFormData, value: string): string | undefined => {
-    switch (field) {
-      case 'name':
-        if (!value.trim()) {
-          return 'Name is required';
-        }
-        if (value.trim().length < 2) {
-          return 'Name must be at least 2 characters';
-        }
-        break;
-      
-      case 'email':
-        if (!value.trim()) {
-          return 'Email is required';
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-          return 'Please enter a valid email address';
-        }
-        break;
-      
-      case 'phone':
-        // Optional field - only validate if provided
-        if (value.trim() && !/^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,9}$/.test(value.replace(/\s/g, ''))) {
-          return 'Please enter a valid phone number';
-        }
-        break;
-    }
-    return undefined;
+    const validator = registrationValidationRules[field];
+    return validator ? validator(value) : undefined;
   };
 
-  const validateForm = (): boolean => {
-    const newErrors: Partial<Record<keyof RegistrationFormData, string>> = {};
-
-    const nameError = validateField('name', formData.name);
-    if (nameError) newErrors.name = nameError;
-
-    const emailError = validateField('email', formData.email);
-    if (emailError) newErrors.email = emailError;
-
-    const phoneError = validateField('phone', formData.phone);
-    if (phoneError) newErrors.phone = phoneError;
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  const validateFormData = (): boolean => {
+    const { isValid, errors: validationErrors } = validateForm(formData, registrationValidationRules);
+    setErrors(validationErrors);
+    return isValid;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!validateForm()) {
+    if (!validateFormData()) {
       return;
     }
 
