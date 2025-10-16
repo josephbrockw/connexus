@@ -2,7 +2,11 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { Input } from '@/components/forms/Input';
+import { Textarea } from '@/components/forms/Textarea';
+import { Button } from '@/components/ui/Button';
+import { Badge } from '@/components/ui/Badge';
 
 interface Conference {
   id?: string;
@@ -138,114 +142,72 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      {/* Name */}
-      <div>
-        <label htmlFor="name" className="block text-sm font-medium text-text mb-2">
-          Conference Name <span className="text-error">*</span>
-        </label>
-        <input
-          type="text"
-          id="name"
-          value={formData.name}
-          onChange={(e) => handleChange('name', e.target.value)}
-          className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors ${
-            errors.name ? 'border-error' : 'border-border'
-          }`}
-          placeholder="e.g., Tech Innovation Summit 2024"
-        />
-        {errors.name && <p className="mt-1 text-sm text-error">{errors.name}</p>}
-      </div>
+      <Input
+        name="name"
+        label="Conference Name"
+        required
+        value={formData.name}
+        onChange={(e) => handleChange('name', e.target.value)}
+        error={errors.name}
+        placeholder="e.g., Tech Innovation Summit 2024"
+      />
 
-      {/* Description */}
-      <div>
-        <label htmlFor="description" className="block text-sm font-medium text-text mb-2">
-          Description <span className="text-error">*</span>
-        </label>
-        <textarea
-          id="description"
-          value={formData.description}
-          onChange={(e) => handleChange('description', e.target.value)}
-          rows={5}
-          className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors resize-none ${
-            errors.description ? 'border-error' : 'border-border'
-          }`}
-          placeholder="Describe the conference..."
-        />
-        {errors.description && <p className="mt-1 text-sm text-error">{errors.description}</p>}
-      </div>
+      <Textarea
+        name="description"
+        label="Description"
+        required
+        value={formData.description}
+        onChange={(e) => handleChange('description', e.target.value)}
+        error={errors.description}
+        rows={5}
+        placeholder="Describe the conference..."
+      />
 
-      {/* Date and Location */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="date" className="block text-sm font-medium text-text mb-2">
-            Date <span className="text-error">*</span>
-          </label>
-          <input
-            type="date"
-            id="date"
-            value={formData.date}
-            onChange={(e) => handleChange('date', e.target.value)}
-            className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors ${
-              errors.date ? 'border-error' : 'border-border'
-            }`}
-          />
-          {errors.date && <p className="mt-1 text-sm text-error">{errors.date}</p>}
-        </div>
+        <Input
+          name="date"
+          type="date"
+          label="Date"
+          required
+          value={formData.date}
+          onChange={(e) => handleChange('date', e.target.value)}
+          error={errors.date}
+        />
 
-        <div>
-          <label htmlFor="location" className="block text-sm font-medium text-text mb-2">
-            Location <span className="text-error">*</span>
-          </label>
-          <input
-            type="text"
-            id="location"
-            value={formData.location}
-            onChange={(e) => handleChange('location', e.target.value)}
-            className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors ${
-              errors.location ? 'border-error' : 'border-border'
-            }`}
-            placeholder="e.g., San Francisco, CA"
-          />
-          {errors.location && <p className="mt-1 text-sm text-error">{errors.location}</p>}
-        </div>
+        <Input
+          name="location"
+          label="Location"
+          required
+          value={formData.location}
+          onChange={(e) => handleChange('location', e.target.value)}
+          error={errors.location}
+          placeholder="e.g., San Francisco, CA"
+        />
       </div>
 
-      {/* Max Attendees and Price */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="maxAttendees" className="block text-sm font-medium text-text mb-2">
-            Max Attendees <span className="text-error">*</span>
-          </label>
-          <input
-            type="number"
-            id="maxAttendees"
-            value={formData.maxAttendees}
-            onChange={(e) => handleChange('maxAttendees', parseInt(e.target.value) || 0)}
-            min="1"
-            className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors ${
-              errors.maxAttendees ? 'border-error' : 'border-border'
-            }`}
-          />
-          {errors.maxAttendees && <p className="mt-1 text-sm text-error">{errors.maxAttendees}</p>}
-        </div>
+        <Input
+          name="maxAttendees"
+          type="number"
+          label="Max Attendees"
+          required
+          value={formData.maxAttendees}
+          onChange={(e) => handleChange('maxAttendees', parseInt(e.target.value) || 0)}
+          error={errors.maxAttendees}
+          min="1"
+        />
 
-        <div>
-          <label htmlFor="price" className="block text-sm font-medium text-text mb-2">
-            Price ($) <span className="text-error">*</span>
-          </label>
-          <input
-            type="number"
-            id="price"
-            value={formData.price}
-            onChange={(e) => handleChange('price', parseFloat(e.target.value) || 0)}
-            min="0"
-            step="0.01"
-            className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors ${
-              errors.price ? 'border-error' : 'border-border'
-            }`}
-          />
-          {errors.price && <p className="mt-1 text-sm text-error">{errors.price}</p>}
-        </div>
+        <Input
+          name="price"
+          type="number"
+          label="Price ($)"
+          required
+          value={formData.price}
+          onChange={(e) => handleChange('price', parseFloat(e.target.value) || 0)}
+          error={errors.price}
+          min="0"
+          step="0.01"
+        />
       </div>
 
       {/* Categories */}
@@ -275,10 +237,7 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
         </div>
         <div className="flex flex-wrap gap-2">
           {formData.category.map((cat) => (
-            <span
-              key={cat}
-              className="inline-flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
-            >
+            <Badge key={cat} variant="primary" size="md" className="cursor-pointer">
               {cat}
               <button
                 type="button"
@@ -287,7 +246,7 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
               >
                 <X className="w-3 h-3" />
               </button>
-            </span>
+            </Badge>
           ))}
         </div>
         {errors.category && <p className="mt-1 text-sm text-error">{errors.category}</p>}
@@ -307,30 +266,25 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
         </label>
       </div>
 
-      {/* Actions */}
       <div className="flex gap-3 pt-4 border-t border-border">
-        <button
+        <Button
           type="button"
+          variant="secondary"
           onClick={() => router.back()}
           disabled={isSubmitting}
-          className="flex-1 px-6 py-3 bg-surface border border-border text-text font-medium rounded-lg hover:bg-background transition-colors disabled:opacity-50"
+          fullWidth
         >
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button
           type="submit"
+          variant="primary"
+          isLoading={isSubmitting}
           disabled={isSubmitting}
-          className="flex-1 px-6 py-3 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 flex items-center justify-center gap-2"
+          fullWidth
         >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>{isEdit ? 'Updating...' : 'Creating...'}</span>
-            </>
-          ) : (
-            <span>{isEdit ? 'Update Conference' : 'Create Conference'}</span>
-          )}
-        </button>
+          {isSubmitting ? (isEdit ? 'Updating...' : 'Creating...') : (isEdit ? 'Update Conference' : 'Create Conference')}
+        </Button>
       </div>
     </form>
   );

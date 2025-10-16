@@ -1,7 +1,8 @@
 'use client';
 
-import { Search, X, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Badge } from '@/components/ui/Badge';
 import { ConferenceFilters as FilterType } from '@/lib/filterConferences';
 
 interface ConferenceFiltersProps {
@@ -196,32 +197,32 @@ export function ConferenceFilters({
           <div className="flex flex-wrap gap-2 items-center">
             <span className="text-sm text-text-secondary">Active filters:</span>
             {filters.searchQuery && (
-              <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
+              <Badge variant="primary" size="sm">
                 Search: "{filters.searchQuery}"
-              </span>
+              </Badge>
             )}
             {filters.categories.map((category) => (
-              <span key={category} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm flex items-center gap-1">
+              <Badge key={category} variant="primary" size="sm">
                 {category}
                 <button onClick={() => handleCategoryToggle(category)}>
                   <X className="w-3 h-3" />
                 </button>
-              </span>
+              </Badge>
             ))}
             {filters.dateRange.start && (
-              <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
+              <Badge variant="primary" size="sm">
                 From: {filters.dateRange.start.toLocaleDateString()}
-              </span>
+              </Badge>
             )}
             {filters.dateRange.end && (
-              <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
+              <Badge variant="primary" size="sm">
                 Until: {filters.dateRange.end.toLocaleDateString()}
-              </span>
+              </Badge>
             )}
             {(filters.priceRange.min > 0 || filters.priceRange.max < Infinity) && (
-              <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
+              <Badge variant="primary" size="sm">
                 ${filters.priceRange.min} - ${filters.priceRange.max === Infinity ? '∞' : filters.priceRange.max}
-              </span>
+              </Badge>
             )}
           </div>
         </div>

@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { X, Loader2 } from 'lucide-react';
+import { X } from 'lucide-react';
+import { Input } from '@/components/forms/Input';
+import { Button } from '@/components/ui/Button';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -146,87 +148,53 @@ export function RegistrationModal({
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          {/* Name Field */}
-          <div>
-            <label htmlFor="name" className="block text-sm font-medium text-text mb-2">
-              Full Name <span className="text-error">*</span>
-            </label>
-            <input
-              type="text"
-              id="name"
-              value={formData.name}
-              onChange={(e) => handleChange('name', e.target.value)}
-              onBlur={() => handleBlur('name')}
-              disabled={isLoading}
-              className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors disabled:opacity-50 ${
-                errors.name ? 'border-error' : 'border-border'
-              }`}
-              placeholder="John Doe"
-            />
-            {errors.name && (
-              <p className="mt-1 text-sm text-error">{errors.name}</p>
-            )}
-          </div>
+          <Input
+            name="name"
+            label="Full Name"
+            required
+            value={formData.name}
+            onChange={(e) => handleChange('name', e.target.value)}
+            onBlur={() => handleBlur('name')}
+            disabled={isLoading}
+            error={errors.name}
+            placeholder="John Doe"
+          />
 
-          {/* Email Field */}
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-text mb-2">
-              Email Address <span className="text-error">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={formData.email}
-              onChange={(e) => handleChange('email', e.target.value)}
-              onBlur={() => handleBlur('email')}
-              disabled={isLoading}
-              className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors disabled:opacity-50 ${
-                errors.email ? 'border-error' : 'border-border'
-              }`}
-              placeholder="john@example.com"
-            />
-            {errors.email && (
-              <p className="mt-1 text-sm text-error">{errors.email}</p>
-            )}
-          </div>
+          <Input
+            name="email"
+            type="email"
+            label="Email Address"
+            required
+            value={formData.email}
+            onChange={(e) => handleChange('email', e.target.value)}
+            onBlur={() => handleBlur('email')}
+            disabled={isLoading}
+            error={errors.email}
+            placeholder="john@example.com"
+          />
 
-          {/* Phone Field (Optional) */}
-          <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-text mb-2">
-              Phone Number <span className="text-text-secondary text-xs">(optional)</span>
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              value={formData.phone}
-              onChange={(e) => handleChange('phone', e.target.value)}
-              onBlur={() => handleBlur('phone')}
-              disabled={isLoading}
-              className={`w-full px-4 py-2 bg-background border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors disabled:opacity-50 ${
-                errors.phone ? 'border-error' : 'border-border'
-              }`}
-              placeholder="+1 (555) 123-4567"
-            />
-            {errors.phone && (
-              <p className="mt-1 text-sm text-error">{errors.phone}</p>
-            )}
-          </div>
+          <Input
+            name="phone"
+            type="tel"
+            label="Phone Number"
+            optional
+            value={formData.phone}
+            onChange={(e) => handleChange('phone', e.target.value)}
+            onBlur={() => handleBlur('phone')}
+            disabled={isLoading}
+            error={errors.phone}
+            placeholder="+1 (555) 123-4567"
+          />
 
-          {/* Company Field (Optional) */}
-          <div>
-            <label htmlFor="company" className="block text-sm font-medium text-text mb-2">
-              Company <span className="text-text-secondary text-xs">(optional)</span>
-            </label>
-            <input
-              type="text"
-              id="company"
-              value={formData.company}
-              onChange={(e) => handleChange('company', e.target.value)}
-              disabled={isLoading}
-              className="w-full px-4 py-2 bg-background border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary transition-colors disabled:opacity-50"
-              placeholder="Acme Inc."
-            />
-          </div>
+          <Input
+            name="company"
+            label="Company"
+            optional
+            value={formData.company}
+            onChange={(e) => handleChange('company', e.target.value)}
+            disabled={isLoading}
+            placeholder="Acme Inc."
+          />
 
           {/* Info Text */}
           <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
@@ -236,29 +204,24 @@ export function RegistrationModal({
           </div>
 
           {/* Actions */}
-          <div className="flex gap-3 pt-4">
-            <button
+          <div className="flex gap-3 pt-4 border-t border-border">
+            <Button
               type="button"
+              variant="secondary"
               onClick={onClose}
               disabled={isLoading}
-              className="flex-1 px-4 py-3 bg-surface border border-border text-text font-medium rounded-lg hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              fullWidth
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
               type="submit"
-              disabled={isLoading}
-              className="flex-1 px-4 py-3 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              variant="primary"
+              isLoading={isLoading}
+              fullWidth
             >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  <span>Registering...</span>
-                </>
-              ) : (
-                'Complete Registration'
-              )}
-            </button>
+              {isLoading ? 'Registering...' : 'Complete Registration'}
+            </Button>
           </div>
         </form>
       </div>

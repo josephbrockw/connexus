@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, MapPin, Clock, Heart } from 'lucide-react';
+import { Calendar, Clock, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Badge } from '@/components/ui/Badge';
+import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
 
 interface CompactConferenceCardProps {
   conference: {
@@ -100,19 +102,12 @@ export function CompactConferenceCard({
               {conference.name}
             </h4>
             
-            <div className="flex flex-wrap gap-3 text-sm text-text-secondary mb-2">
-              <div className="flex items-center gap-1">
-                <Calendar className="w-4 h-4" />
-                <span>{new Date(conference.date).toLocaleDateString('en-US', { 
-                  month: 'short', 
-                  day: 'numeric',
-                  year: 'numeric'
-                })}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <MapPin className="w-4 h-4" />
-                <span className="line-clamp-1">{conference.location}</span>
-              </div>
+            <div className="mb-2">
+              <ConferenceMetadata
+                date={conference.date}
+                location={conference.location}
+                variant="compact"
+              />
             </div>
 
             {showCountdown && !isPast && (
@@ -185,35 +180,21 @@ export function CompactConferenceCard({
           {conference.name}
         </h4>
 
-        <div className="space-y-2 text-sm text-text-secondary mb-3">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4" />
-            <span>{new Date(conference.date).toLocaleDateString('en-US', { 
-              month: 'short', 
-              day: 'numeric',
-              year: 'numeric'
-            })}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <MapPin className="w-4 h-4" />
-            <span className="line-clamp-1">{conference.location}</span>
-          </div>
+        <div className="mb-3">
+          <ConferenceMetadata
+            date={conference.date}
+            location={conference.location}
+            variant="compact"
+          />
         </div>
 
         {/* Categories */}
         <div className="flex flex-wrap gap-2">
           {categories.slice(0, 2).map((cat) => (
-            <span
-              key={cat}
-              className="px-2 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary"
-            >
-              {cat}
-            </span>
+            <Badge key={cat} variant="primary" size="sm">{cat}</Badge>
           ))}
           {categories.length > 2 && (
-            <span className="px-2 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">
-              +{categories.length - 2}
-            </span>
+            <Badge variant="primary" size="sm">+{categories.length - 2}</Badge>
           )}
         </div>
       </div>

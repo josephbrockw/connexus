@@ -2,9 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Edit, Trash2, Calendar, Users } from 'lucide-react';
+import { Edit, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { ConfirmationModal } from '@/components/ui/ConfirmationModal';
+import { Badge } from '@/components/ui/Badge';
+import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
 
 interface Conference {
   id: string;
@@ -77,53 +79,39 @@ export function ConferenceTable({ conferences }: ConferenceTableProps) {
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-text">{conference.name}</span>
                       {conference.isFeatured && (
-                        <span className="px-2 py-1 text-xs font-medium bg-accent/10 text-accent rounded-full">
-                          Featured
-                        </span>
+                        <Badge variant="accent" size="sm">Featured</Badge>
                       )}
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <div className="flex items-center gap-2 text-sm text-text-secondary">
-                      <Calendar className="w-4 h-4" />
-                      {new Date(conference.date).toLocaleDateString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        year: 'numeric',
-                      })}
-                    </div>
+                    <ConferenceMetadata
+                      date={conference.date}
+                      variant="compact"
+                    />
                   </td>
                   <td className="px-6 py-4 text-sm text-text-secondary">
                     {conference.location}
                   </td>
                   <td className="px-6 py-4">
-                    <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-text-secondary" />
-                      <span className="text-sm text-text">
-                        {conference.currentAttendees} / {conference.maxAttendees}
-                      </span>
-                      <span className={`text-xs font-medium ${
-                        percentFull >= 90 ? 'text-error' : 
-                        percentFull >= 70 ? 'text-warning' : 
-                        'text-success'
-                      }`}>
-                        ({percentFull.toFixed(0)}%)
-                      </span>
-                    </div>
+                    <ConferenceMetadata
+                      attendees={{ current: conference.currentAttendees, max: conference.maxAttendees }}
+                      variant="compact"
+                    />
+                    <span className={`text-xs font-medium ml-1 ${
+                      percentFull >= 90 ? 'text-error' : 
+                      percentFull >= 70 ? 'text-warning' : 
+                      'text-success'
+                    }`}>
+                      ({percentFull.toFixed(0)}%)
+                    </span>
                   </td>
                   <td className="px-6 py-4">
                     {spotsLeft === 0 ? (
-                      <span className="inline-flex px-2 py-1 text-xs font-medium bg-error/10 text-error rounded-full">
-                        Sold Out
-                      </span>
+                      <Badge variant="error" size="sm">Sold Out</Badge>
                     ) : spotsLeft <= 10 ? (
-                      <span className="inline-flex px-2 py-1 text-xs font-medium bg-warning/10 text-warning rounded-full">
-                        Almost Full
-                      </span>
+                      <Badge variant="warning" size="sm">Almost Full</Badge>
                     ) : (
-                      <span className="inline-flex px-2 py-1 text-xs font-medium bg-success/10 text-success rounded-full">
-                        Available
-                      </span>
+                      <Badge variant="success" size="sm">Available</Badge>
                     )}
                   </td>
                   <td className="px-6 py-4">

@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { ConferenceFilters } from './ConferenceFilters';
-import { ConferenceCard } from './ConferenceCard';
+import { ConferenceFilters } from '@/components/conference/ConferenceFilters';
+import { ConferenceCard } from '@/components/conference/ConferenceCard';
 import { ConferenceFilters as FilterType, Conference } from '@/lib/filterConferences';
 import { useRouter } from 'next/navigation';
 import { useDebounce } from '@/hooks/useDebounce';

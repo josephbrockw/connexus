@@ -1,7 +1,7 @@
 'use client';
 
 import { Calendar } from 'lucide-react';
-import { CompactConferenceCard } from '@/components/ui/CompactConferenceCard';
+import { CompactConferenceCard } from '@/components/conference/CompactConferenceCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { DashboardSection } from '@/components/ui/DashboardSection';
 

@@ -1,4 +1,4 @@
-import { ConferenceList } from '@/components/ui/ConferenceList';
+import { ConferenceList } from '@/components/conference/ConferenceList';
 import { Suspense } from 'react';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';

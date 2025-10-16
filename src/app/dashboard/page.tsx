@@ -3,8 +3,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
 import { redirect } from 'next/navigation';
 import { Calendar, Heart } from 'lucide-react';
-import { RegisteredConferences } from '@/components/dashboard/RegisteredConferences';
-import { FavoriteConferences } from '@/components/dashboard/FavoriteConferences';
+import { RegisteredConferences } from '@/components/conference/RegisteredConferences';
+import { FavoriteConferences } from '@/components/conference/FavoriteConferences';
 import { UserProfile } from '@/components/dashboard/UserProfile';
 import { StatCard } from '@/components/ui/StatCard';
 

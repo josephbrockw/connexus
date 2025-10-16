@@ -2,7 +2,7 @@
 
 import { Heart } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { CompactConferenceCard } from '@/components/ui/CompactConferenceCard';
+import { CompactConferenceCard } from '@/components/conference/CompactConferenceCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { DashboardSection } from '@/components/ui/DashboardSection';
 

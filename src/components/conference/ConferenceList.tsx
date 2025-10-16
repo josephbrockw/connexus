@@ -1,7 +1,7 @@
 import { db } from '@/db';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
-import { FilterableConferenceList } from './FilterableConferenceList';
+import { FilterableConferenceList } from '@/components/conference/FilterableConferenceList';
 import { getUniqueCategories, getPriceRange } from '@/lib/filterConferences';
 
 export async function ConferenceList() {

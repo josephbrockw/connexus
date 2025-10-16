@@ -2,9 +2,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, MapPin, Users, DollarSign, Heart } from 'lucide-react';
+import { Calendar, Heart } from 'lucide-react';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Badge } from '@/components/ui/Badge';
+import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
 
 interface ConferenceCardProps {
   conference: {
@@ -72,8 +74,8 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
       <div className="group relative overflow-hidden rounded-xl border border-border bg-surface hover:shadow-lg transition-all duration-300 h-full flex flex-col">
         {/* Featured Badge */}
         {conference.isFeatured && (
-          <div className="absolute top-4 left-4 z-10 bg-accent text-white px-3 py-1 rounded-full text-xs font-semibold">
-            Featured
+          <div className="absolute top-4 left-4 z-10">
+            <Badge variant="accent" size="sm">Featured</Badge>
           </div>
         )}
 
@@ -117,39 +119,23 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
             {conference.description}
           </p>
 
-          {/* Info Grid */}
-          <div className="space-y-2 mb-4">
-            <div className="flex items-center gap-2 text-sm text-text-secondary">
-              <Calendar className="w-4 h-4 text-primary" />
-              <span>{new Date(conference.date).toLocaleDateString('en-US', { 
-                weekday: 'short',
-                year: 'numeric', 
-                month: 'short', 
-                day: 'numeric' 
-              })}</span>
-            </div>
-            
-            <div className="flex items-center gap-2 text-sm text-text-secondary">
-              <MapPin className="w-4 h-4 text-primary" />
-              <span>{conference.location}</span>
-            </div>
-
-            <div className="flex items-center gap-2 text-sm text-text-secondary">
-              <Users className="w-4 h-4 text-primary" />
-              <span>
-                {conference.currentAttendees} / {conference.maxAttendees} attendees
-                {spotsLeft <= 10 && spotsLeft > 0 && (
-                  <span className="ml-2 text-warning font-semibold">
-                    ({spotsLeft} spots left!)
-                  </span>
-                )}
-                {spotsLeft === 0 && (
-                  <span className="ml-2 text-error font-semibold">
-                    (Sold Out)
-                  </span>
-                )}
-              </span>
-            </div>
+          <div className="mb-4">
+            <ConferenceMetadata
+              date={conference.date}
+              location={conference.location}
+              attendees={{ current: conference.currentAttendees, max: conference.maxAttendees }}
+              variant="detailed"
+            />
+            {spotsLeft <= 10 && spotsLeft > 0 && (
+              <p className="text-sm text-warning font-semibold mt-2">
+                Only {spotsLeft} spots left!
+              </p>
+            )}
+            {spotsLeft === 0 && (
+              <p className="text-sm text-error font-semibold mt-2">
+                Sold Out
+              </p>
+            )}
           </div>
 
           {/* Attendance Progress Bar */}
@@ -169,28 +155,16 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
           {/* Categories */}
           <div className="flex flex-wrap gap-2 mb-4 min-h-[2rem]">
             {categories.slice(0, 3).map((cat) => (
-              <span
-                key={cat}
-                className="px-2 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary"
-              >
-                {cat}
-              </span>
+              <Badge key={cat} variant="primary" size="sm">{cat}</Badge>
             ))}
             {categories.length > 3 && (
-              <span className="px-2 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">
-                +{categories.length - 3}
-              </span>
+              <Badge variant="primary" size="sm">+{categories.length - 3}</Badge>
             )}
           </div>
 
-          {/* Price & CTA */}
-          <div className="flex items-center justify-between pt-4 border-t border-border mt-auto">
-            <div className="flex items-center gap-1">
-              <DollarSign className="w-5 h-5 text-success" />
-              <span className="text-2xl font-bold text-text">
-                {conference.price === 0 ? 'Free' : conference.price.toFixed(2)}
-              </span>
-            </div>
+          {/* Price */}
+          <div className="pt-4 border-t border-border mt-auto">
+            <ConferenceMetadata price={conference.price} />
           </div>
         </div>
       </div>
