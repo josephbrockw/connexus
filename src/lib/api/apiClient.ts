@@ -1,6 +1,4 @@
-/**
- * Base API client with centralized error handling
- */
+/* Base API client with centralized error handling */
 
 import { ApiResponse } from '@/types/api';
 
@@ -19,9 +17,7 @@ interface FetchOptions extends RequestInit {
   params?: Record<string, string>;
 }
 
-/**
- * Base fetch wrapper with error handling
- */
+/* Base fetch wrapper with error handling */
 export async function apiClient<T = any>(
   url: string,
   options: FetchOptions = {}
@@ -73,9 +69,7 @@ export async function apiClient<T = any>(
   }
 }
 
-/**
- * HTTP method helpers
- */
+/* HTTP method helpers */
 export const api = {
   get: <T = any>(url: string, options?: FetchOptions) =>
     apiClient<T>(url, { ...options, method: 'GET' }),

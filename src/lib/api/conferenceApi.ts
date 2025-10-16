@@ -1,6 +1,4 @@
-/**
- * Conference API client
- */
+// Conference API client
 
 import { api } from './apiClient';
 import { API_ROUTES } from '@/config/routes';
@@ -8,9 +6,7 @@ import { Conference, ConferenceFilters, Registration } from '@/types/conference'
 import { RegistrationFormData } from '@/types/user';
 import { SearchResponse } from '@/types/api';
 
-/**
- * Search/filter conferences with pagination
- */
+// Search/filter conferences with pagination
 export async function searchConferences(
   filters: Partial<ConferenceFilters> & { limit?: number; offset?: number }
 ): Promise<SearchResponse<Conference>> {
@@ -64,18 +60,14 @@ export async function registerForConference(
   });
 }
 
-/**
- * Unregister from a conference
- */
+// Unregister from a conference
 export async function unregisterFromConference(
   conferenceId: string
 ): Promise<{ success: boolean; message: string }> {
   return api.post(API_ROUTES.CONFERENCES.UNREGISTER, { conferenceId });
 }
 
-/**
- * Get conference by ID
- */
+// Get conference by ID
 export async function getConference(
   id: string
 ): Promise<Conference> {

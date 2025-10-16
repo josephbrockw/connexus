@@ -1,16 +1,14 @@
-/**
- * Application and API route configuration
- */
+// Application and API route configuration
 
 export const API_ROUTES = {
-  /** Authentication routes */
+  // Authentication routes
   AUTH: {
     SIGNIN: '/api/auth/signin',
     SIGNOUT: '/api/auth/signout',
     CALLBACK: '/api/auth/callback',
   },
   
-  /** Conference API routes */
+  // Conference API routes
   CONFERENCES: {
     BASE: '/api/conferences',
     SEARCH: '/api/conferences/search',
@@ -21,7 +19,7 @@ export const API_ROUTES = {
     BY_ID: (id: string) => `/api/conferences/${id}`,
   },
   
-  /** Admin API routes */
+  // Admin API routes
   ADMIN: {
     CONFERENCES: {
       BASE: '/api/admin/conferences',
@@ -32,32 +30,32 @@ export const API_ROUTES = {
     },
   },
   
-  /** User API routes */
+  // User API routes
   USER: {
     PROFILE: '/api/user/profile',
   },
 } as const;
 
 export const APP_ROUTES = {
-  /** Public routes */
+  // Public routes
   HOME: '/',
   
-  /** Authentication routes */
+  // Authentication routes
   AUTH: {
     SIGNIN: '/auth/signin',
     SIGNOUT: '/auth/signout',
   },
   
-  /** Conference routes */
+  // Conference routes
   CONFERENCES: {
     LIST: '/conferences',
     DETAIL: (id: string) => `/conferences/${id}`,
   },
   
-  /** User dashboard routes */
+  // User dashboard routes
   DASHBOARD: '/dashboard',
   
-  /** Admin routes */
+  // Admin routes
   ADMIN: {
     HOME: '/admin',
     CONFERENCES: {
@@ -67,9 +65,7 @@ export const APP_ROUTES = {
   },
 } as const;
 
-/**
- * External URLs
- */
+// External URLs
 export const EXTERNAL_URLS = {
   APP_URL: process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001',
 } as const;
