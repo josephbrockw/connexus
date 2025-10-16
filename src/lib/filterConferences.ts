@@ -1,30 +1,6 @@
-export interface ConferenceFilters {
-  searchQuery: string;
-  categories: string[];
-  dateRange: {
-    start: Date | null;
-    end: Date | null;
-  };
-  priceRange: {
-    min: number;
-    max: number;
-  };
-}
+import { Conference, ConferenceFilters } from '@/types/conference';
 
-export interface Conference {
-  id: string;
-  name: string;
-  description: string;
-  date: Date;
-  location: string;
-  price: number;
-  category: string; // JSON string
-  imageUrl: string | null;
-  maxAttendees: number;
-  currentAttendees: number;
-  isFeatured: boolean;
-  [key: string]: any;
-}
+export type { Conference, ConferenceFilters };
 
 export function filterConferences(
   conferences: Conference[],

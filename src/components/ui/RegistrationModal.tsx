@@ -5,6 +5,7 @@ import { Input } from '@/components/forms/Input';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { validateForm, registrationValidationRules } from '@/lib/validation';
+import { RegistrationFormData } from '@/types/user';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -17,12 +18,6 @@ interface RegistrationModalProps {
   };
 }
 
-export interface RegistrationFormData {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-}
 
 export function RegistrationModal({ 
   isOpen, 

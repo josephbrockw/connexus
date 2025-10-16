@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle } from 'lucide-react';
 import { ConfirmationModal } from './ConfirmationModal';
-import { RegistrationModal, RegistrationFormData } from './RegistrationModal';
+import { RegistrationModal } from './RegistrationModal';
+import { RegistrationFormData } from '@/types/user';
 
 interface RegisterButtonProps {
   conferenceId: string;

@@ -8,30 +8,19 @@ import { Textarea } from '@/components/forms/Textarea';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { validateForm, conferenceValidationRules } from '@/lib/validation';
-
-interface Conference {
-  id?: string;
-  name: string;
-  description: string;
-  date: string;
-  location: string;
-  maxAttendees: number;
-  price: number;
-  category: string[];
-  isFeatured: boolean;
-}
+import { ConferenceFormData } from '@/types/conference';
 
 interface ConferenceFormProps {
-  conference?: Conference;
+  conference?: ConferenceFormData;
   isEdit?: boolean;
 }
 
 export function ConferenceForm({ conference, isEdit = false }: ConferenceFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof ConferenceFormData, string>>>({});
   
-  const [formData, setFormData] = useState<Conference>({
+  const [formData, setFormData] = useState<ConferenceFormData>({
     name: conference?.name || '',
     description: conference?.description || '',
     date: conference?.date ? new Date(conference.date).toISOString().split('T')[0] : '',
@@ -90,7 +79,7 @@ export function ConferenceForm({ conference, isEdit = false }: ConferenceFormPro
     }
   };
 
-  const handleChange = (field: keyof Conference, value: any) => {
+  const handleChange = (field: keyof ConferenceFormData, value: string | number | boolean | string[]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));

@@ -1,16 +1,7 @@
 import { Calendar, MapPin, Users, DollarSign } from 'lucide-react';
+import { ConferenceMetadata as ConferenceMetadataProps } from '@/types/conference';
 
-export interface ConferenceMetadataProps {
-  date?: Date | string;
-  location?: string;
-  attendees?: {
-    current: number;
-    max: number;
-  };
-  price?: number;
-  variant?: 'compact' | 'default' | 'detailed';
-  className?: string;
-}
+export type { ConferenceMetadataProps };
 
 export function ConferenceMetadata({
   date,
