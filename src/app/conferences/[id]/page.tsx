@@ -6,11 +6,56 @@ import Image from 'next/image';
 import { Calendar, MapPin, Users, DollarSign, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { RegisterButton } from '@/components/ui/RegisterButton';
+import { SocialShare } from '@/components/ui/SocialShare';
+import { Metadata } from 'next';
 
 interface ConferenceDetailPageProps {
   params: Promise<{
     id: string;
   }>;
+}
+
+export async function generateMetadata({ params }: ConferenceDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  
+  const conference = await db.conference.findUnique({
+    where: { id },
+  });
+
+  if (!conference) {
+    return {
+      title: 'Conference Not Found',
+    };
+  }
+
+  const categories = JSON.parse(conference.category) as string[];
+  const description = `${new Date(conference.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} • ${conference.location} • ${categories.join(', ')}`;
+
+  return {
+    title: conference.name,
+    description: conference.description,
+    openGraph: {
+      title: conference.name,
+      description: description,
+      url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001'}/conferences/${conference.id}`,
+      siteName: 'Connexus',
+      images: conference.imageUrl ? [
+        {
+          url: conference.imageUrl,
+          width: 1200,
+          height: 630,
+          alt: conference.name,
+        }
+      ] : [],
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: conference.name,
+      description: description,
+      images: conference.imageUrl ? [conference.imageUrl] : [],
+    },
+  };
 }
 
 export default async function ConferenceDetailPage({ params }: ConferenceDetailPageProps) {
@@ -187,6 +232,15 @@ export default async function ConferenceDetailPage({ params }: ConferenceDetailP
               <p className="text-text leading-relaxed whitespace-pre-line">
                 {conference.description}
               </p>
+            </div>
+
+            {/* Social Share */}
+            <div className="mb-8 pb-8 border-b border-border">
+              <SocialShare
+                title={conference.name}
+                url={`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001'}/conferences/${conference.id}`}
+                description={`${new Date(conference.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • ${conference.location}`}
+              />
             </div>
 
             {/* Speakers Section */}
