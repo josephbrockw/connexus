@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import { ConferenceFilters } from '@/components/conference/ConferenceFilters';
 import { ConferenceCard } from '@/components/conference/ConferenceCard';
-import { Conference } from '@/lib/filterConferences';
+import { Conference, ConferenceFilters as FilterType } from '@/lib/filterConferences';
 import { useDebounce } from '@/hooks/useDebounce';
-import { useConferenceFilters } from '@/hooks/useConferenceFilters';
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll';
 import { PAGINATION } from '@/config/pagination';
 import { searchConferences } from '@/lib/api/conferenceApi';
@@ -21,7 +20,10 @@ export function FilterableConferenceList({
   priceRange,
   userId,
 }: FilterableConferenceListProps) {
-  const { filters, setFilters } = useConferenceFilters({
+  const [filters, setFilters] = useState<FilterType>({
+    searchQuery: '',
+    categories: [],
+    dateRange: { start: null, end: null },
     priceRange: { min: priceRange.min, max: priceRange.max },
   });
   

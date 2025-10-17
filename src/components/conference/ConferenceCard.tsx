@@ -3,10 +3,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, Heart } from 'lucide-react';
+import { useState } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { ConferenceMetadata } from '@/components/conference/ConferenceMetadata';
 import { APP_ROUTES } from '@/config/routes';
-import { useFavorite } from '@/hooks/useFavorite';
+import { toggleFavorite } from '@/lib/api/favoriteApi';
 import { useRouter } from 'next/navigation';
 
 interface ConferenceCardProps {
@@ -29,11 +30,8 @@ interface ConferenceCardProps {
 
 export function ConferenceCard({ conference, isFavorited = false, userId }: ConferenceCardProps) {
   const router = useRouter();
-  
-  const { isFavorite, isLoading, toggleFavorite: handleFavoriteToggle } = useFavorite({
-    conferenceId: conference.id,
-    initialFavorited: isFavorited,
-  });
+  const [isFavorite, setIsFavorite] = useState(isFavorited);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleFavoriteClick = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -44,7 +42,18 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
       return;
     }
 
-    await handleFavoriteToggle();
+    setIsLoading(true);
+
+    try {
+      await toggleFavorite(conference.id, isFavorite);
+      setIsFavorite(!isFavorite);
+      router.refresh();
+    } catch (error) {
+      console.error('Error toggling favorite:', error);
+      alert('Failed to update favorite');
+    } finally {
+      setIsLoading(false);
+    }
   };
   const categories = JSON.parse(conference.category) as string[];
   const spotsLeft = conference.maxAttendees - conference.currentAttendees;
