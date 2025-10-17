@@ -73,7 +73,7 @@ export function ConferenceCard({ conference, isFavorited = false, userId }: Conf
         <button
           onClick={handleFavoriteClick}
           disabled={isLoading}
-          className="absolute top-4 right-4 z-10 p-2 bg-surface/90 backdrop-blur-sm rounded-full border border-border hover:bg-surface hover:scale-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="absolute top-4 right-4 z-10 p-2 bg-surface/90 backdrop-blur-sm rounded-full border border-border hover:bg-surface hover:scale-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         >
           <Heart

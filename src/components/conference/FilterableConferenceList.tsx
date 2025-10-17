@@ -24,7 +24,7 @@ export function FilterableConferenceList({
     searchQuery: '',
     categories: [],
     dateRange: { start: null, end: null },
-    priceRange: { min: priceRange.min, max: priceRange.max },
+    priceRange: { min: 0, max: Infinity },
   });
   
   // Debounce search query to avoid excessive API calls

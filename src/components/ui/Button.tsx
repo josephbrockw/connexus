@@ -24,7 +24,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || isLoading}
-        className={`${baseStyles} ${variantStyles[variant]} ${widthClass} ${className || ''}`}
+        className={`${baseStyles} ${variantStyles[variant]} ${widthClass} ${className || ''} cursor-pointer`}
         {...props}
       >
         {isLoading && <Loader2 className="w-5 h-5 animate-spin" />}

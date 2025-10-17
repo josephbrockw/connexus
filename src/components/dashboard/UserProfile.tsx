@@ -68,7 +68,7 @@ export function UserProfile({ user }: UserProfileProps) {
         {!isEditing ? (
           <button 
             onClick={handleEdit}
-            className="p-2 rounded-lg hover:bg-background transition-colors"
+            className="p-2 rounded-lg hover:bg-background transition-colors cursor-pointer"
             aria-label="Edit profile"
           >
             <Edit className="w-4 h-4 text-text-secondary" />

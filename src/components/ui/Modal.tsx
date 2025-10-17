@@ -58,7 +58,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
           <h2 className="text-xl font-bold text-text-heading">{title}</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-background transition-colors"
+            className="p-2 rounded-lg hover:bg-background transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5 text-text-secondary" />

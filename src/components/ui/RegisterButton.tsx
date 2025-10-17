@@ -82,7 +82,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
           <button
             onClick={handleUnregisterClick}
             disabled={isLoading}
-            className="w-full px-6 py-3 bg-surface border border-border text-text font-medium rounded-lg hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full px-6 py-3 bg-surface border border-border text-text font-medium rounded-lg hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             Unregister
           </button>
@@ -108,7 +108,7 @@ export function RegisterButton({ conferenceId, isRegistered, isSoldOut, userData
       <button
         onClick={handleRegisterClick}
         disabled={isLoading || isSoldOut}
-        className="w-full px-6 py-4 bg-gradient-to-r from-primary to-accent text-white font-semibold text-lg rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full px-6 py-4 bg-gradient-to-r from-primary to-accent text-white font-semibold text-lg rounded-lg hover:opacity-90 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
       >
         {isSoldOut ? 'Sold Out' : 'Register Now'}
       </button>
