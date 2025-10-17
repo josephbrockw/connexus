@@ -1,4 +1,4 @@
-# ConNexus
+# [ConNexus](https://connexus-sigma.vercel.app/)
 
 A conference platform for browsing, registering, and managing tech conferences. 
 
